@@ -1,0 +1,9 @@
+name: dsh-skin-com
+services:
+  dsh-skin-com:
+    build: .
+    image: ai-graveyard/dsh-skin-com:latest
+    container_name: dsh-skin-com
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8092}:80"

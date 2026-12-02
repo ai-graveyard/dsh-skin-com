@@ -1,0 +1,63 @@
+{
+  "slug": "night-signal",
+  "order": 2,
+  "name": "Night Signal",
+  "nameZh": "夜航信号",
+  "tagline": "A clear signal after dark.",
+  "description": "A professional dark workspace with graphite layers and crisp mint controls.",
+  "author": {
+    "name": "DSH Skin",
+    "url": "https://github.com/ai-graveyard/dsh-skin-com"
+  },
+  "license": "MIT",
+  "compatibility": "DeepSeek Harness Desktop 0.2.0-rc.2",
+  "verifiedAt": "2026-10-04",
+  "verifiedStates": [
+    "Bundle lifecycle",
+    "Text and focus contrast",
+    "Package validation",
+    "Installed runtime matches source",
+    "Native desktop composer and focus",
+    "Native General settings and appearance modes",
+    "Native dropdown",
+    "Native rich conversation and half-screen layout",
+    "Native plugin details and reactivation"
+  ],
+  "style": [
+    "terminal",
+    "Dark"
+  ],
+  "colors": [
+    "#F0F4F0",
+    "#162923",
+    "#006B48"
+  ],
+  "preview": {
+    "label": "NIGHT SIGNAL",
+    "surface": "#FAFDF8",
+    "layer": "#E3EEE6",
+    "line": "#7F9E90",
+    "muted": "#466456",
+    "radius": 6,
+    "cardRadius": 12,
+    "onAccent": "#FFFFFF"
+  },
+  "official": true,
+  "featured": false,
+  "designPattern": "terminal",
+  "dark": {
+    "colors": [
+      "#0C0F14",
+      "#E8EDF2",
+      "#5EE1B3"
+    ],
+    "preview": {
+      "surface": "#141922",
+      "layer": "#10151C",
+      "line": "#364353",
+      "muted": "#9BA7B6",
+      "onAccent": "#0C0F14"
+    }
+  },
+  "category": "classic"
+}

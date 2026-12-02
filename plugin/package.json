@@ -1,0 +1,68 @@
+{
+  "name": "dsh-skin-com",
+  "version": "0.1.0",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "description": "Classic and featured switchable themes for DeepSeek Harness Desktop.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*": "./locale/*"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "client-source.js",
+    "picker.css",
+    "surfaces.css",
+    "cordis.patch.yml",
+    "icon.svg",
+    "locale",
+    "build.mjs",
+    "discover-skins.mjs",
+    "skins/*/skin.json",
+    "skins/*/skin.css",
+    "skins/*/tokens.json",
+    "skins/*/tokens.dark.json",
+    "skins/*/icon.svg",
+    "skins/*/*.webp"
+  ],
+  "keywords": ["deepseek-harness", "dsh-plugin", "desktop", "theme"],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ai-graveyard/dsh-skin-com.git",
+    "directory": "plugin"
+  },
+  "homepage": "https://dshskin.com",
+  "bugs": {
+    "url": "https://github.com/ai-graveyard/dsh-skin-com/issues"
+  },
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-locale"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node build.mjs --check",
+    "prepack": "node build.mjs --check"
+  },
+  "icon": "./icon.svg"
+}
