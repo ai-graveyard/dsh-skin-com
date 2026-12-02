@@ -1,0 +1,65 @@
+name: Bug report
+description: Report a reproducible skin problem
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: Do not include credentials, private session content, or private workspace paths.
+  - type: input
+    id: skin-version
+    attributes:
+      label: Skin version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: dsh-version
+    attributes:
+      label: Desktop client version and build
+      placeholder: 0.2.0-rc.2 (include the build identifier)
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system and Node.js version; confirm you used the desktop client's dsh command
+    validations:
+      required: true
+  - type: dropdown
+    id: install-source
+    attributes:
+      label: Installation source
+      options:
+        - Local directory
+        - Tarball
+        - npm package
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: List the commands and visible actions that reproduce the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Screenshots or sanitized console output
+      description: Remove secrets, session text, and local absolute paths before attaching evidence.

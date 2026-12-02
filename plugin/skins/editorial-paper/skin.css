@@ -1,0 +1,159 @@
+/* Editorial Paper · 纸上编辑. Light and dark modes scoped to the active skin. */
+body[data-dsh-skin="editorial-paper"] {
+  --paper: #FAF7F0;
+  --ink: #141414;
+  --ink-soft: #3E3A33;
+  --accent: #C8102E;
+  --grey: #8A857C;
+  --hairline: #DCD5C6;
+  --serif: Georgia,"Iowan Old Style","Times New Roman",Times,serif;
+  --display: Didot,"Bodoni 72","Didot LT STD",Georgia,serif;
+  --sans: -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --skin-bg: #FAF7F0; --skin-ink: #141414; --skin-accent: #C8102E;
+  --skin-surface: #FFFCF6; --skin-layer: #F0EBDF; --skin-line: #DCD5C6;
+  --skin-muted: #655F55; --skin-action: #C8102E; --skin-on-action: #FFFFFF;
+  --skin-focus: #C8102E;
+  --skin-radius: 0px; --skin-card-radius: 0px; --skin-shadow: 0 0 0 transparent;
+  --dsw-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color-scheme: light;
+  background: var(--skin-bg); color: var(--skin-ink); font-family: var(--dsw-font-family);
+}
+body[data-dsh-skin="editorial-paper"][data-ds-dark-theme] {
+  --skin-bg: #211E23;
+  --skin-ink: #F8EDE6;
+  --skin-accent: #FA92A8;
+  --skin-surface: #2E282D;
+  --skin-layer: #382C33;
+  --skin-line: #715A64;
+  --skin-muted: #CBBABC;
+  --skin-action: #FA92A8;
+  --skin-on-action: #32141D;
+  --skin-focus: #FA92A8;
+  --skin-shadow: 0 0 0 transparent;
+  color-scheme: dark;
+}
+body[data-dsh-skin="editorial-paper"] :where(button, input, textarea, select, [role="button"], [role="tab"]) { font-family: inherit; border-radius: var(--skin-radius); }
+body[data-dsh-skin="editorial-paper"] :where(code, pre, kbd, samp) { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+body[data-dsh-skin="editorial-paper"] :where(button, a, input, textarea, select, [role="button"], [role="tab"], [contenteditable="true"]):focus-visible { outline: 2px solid var(--skin-focus) !important; outline-offset: 3px; }
+body[data-dsh-skin="editorial-paper"] :where(button[type="submit"]:not(:disabled)) { background: var(--skin-action) !important; color: var(--skin-on-action) !important; }
+body[data-dsh-skin="editorial-paper"] :where([class*="_sidebarCol"]) { background: var(--skin-layer) !important; border-right: 1px solid var(--skin-line); }
+body[data-dsh-skin="editorial-paper"] :where([class*="_sidebarCol"] button[class*="_brand"]) { min-height: 48px; border-bottom: 1px solid var(--skin-line); }
+body[data-dsh-skin="editorial-paper"] :where([class*="_sidebarCol"] button[class*="_newSession"]) { min-height: 40px; border: 1px solid var(--skin-line) !important; border-radius: var(--skin-radius) !important; background: var(--skin-surface) !important; color: var(--skin-ink) !important; font-weight: 600; }
+body[data-dsh-skin="editorial-paper"] :where([class*="_sidebarCol"] [class*="_sectionHeader"]) { color: var(--skin-muted) !important; font-size: 11px; letter-spacing: .04em; }
+body[data-dsh-skin="editorial-paper"] :where([class*="_sidebarCol"] [role="treeitem"][aria-selected="true"]) { box-shadow: inset 3px 0 var(--skin-action); color: var(--skin-ink) !important; }
+body[data-dsh-skin="editorial-paper"] :where([class*="_heroGlow"]) { display: none !important; }
+body[data-dsh-skin="editorial-paper"] :where([class*="_composerStack"] [class*="_root"][class*="_hero"]) { border: 0 !important; background: transparent !important; box-shadow: none !important; }
+body[data-dsh-skin="editorial-paper"] :where([class*="_composerStack"] [class$="_card"], [class*="_composerStack"] [class*="_card "]) { border: 1px solid var(--skin-line) !important; border-radius: var(--skin-card-radius) !important; background: var(--skin-surface) !important; box-shadow: var(--skin-shadow) !important; }
+body[data-dsh-skin="editorial-paper"] :where([class*="_composerStack"] [class$="_card"], [class*="_composerStack"] [class*="_card "]):focus-within { border-color: var(--skin-action) !important; box-shadow: 0 0 0 1px var(--skin-action), var(--skin-shadow) !important; }
+body[data-dsh-skin="editorial-paper"] :where([class*="_composerStack"] [contenteditable="true"], [class*="_composerStack"] textarea) { font-family: var(--dsw-font-family); caret-color: var(--skin-focus); }
+body[data-dsh-skin="editorial-paper"] :where([class*="_composerStack"] button[class*="_add"]) { background: var(--skin-layer) !important; border: 1px solid var(--skin-line) !important; }
+body[data-dsh-skin="editorial-paper"] :where([class*="_composerStack"] button[class*="_primary"]) { width: 38px; height: 38px; border: 1px solid var(--skin-action) !important; border-radius: var(--skin-radius) !important; background: var(--skin-action) !important; color: var(--skin-on-action) !important; }
+body[data-dsh-skin="editorial-paper"] :where([class*="_composerStack"] button[class*="_primary"]:disabled) { background: var(--skin-layer) !important; border-color: var(--skin-line) !important; color: var(--skin-muted) !important; opacity: .65; box-shadow: none !important; }
+body[data-dsh-skin="editorial-paper"] :where([role="dialog"]) { border: 1px solid var(--skin-line); border-radius: var(--skin-card-radius) !important; background: var(--skin-surface) !important; box-shadow: var(--skin-shadow); }
+body[data-dsh-skin="editorial-paper"] :where([role="menu"], [role="listbox"]) { border: 1px solid var(--skin-line); background: var(--skin-surface); border-radius: var(--skin-radius); }
+body[data-dsh-skin="editorial-paper"] :where(pre) { border: 1px solid var(--skin-line); border-radius: var(--skin-radius); background: var(--skin-surface) !important; }
+body[data-dsh-skin="editorial-paper"] :where(blockquote) { border-left: 2px solid var(--skin-action); }
+body[data-dsh-skin="editorial-paper"] ::selection { background: var(--skin-action); color: var(--skin-on-action); }
+@media (hover: hover) {
+  body[data-dsh-skin="editorial-paper"] :where([class*="_sidebarCol"] button[class*="_newSession"]:hover) { background: var(--skin-bg) !important; border-color: var(--skin-action) !important; }
+  body[data-dsh-skin="editorial-paper"] :where([class*="_composerStack"] button[class*="_primary"]:not(:disabled):hover) { filter: brightness(.92); }
+}
+
+/* Signature details: editorial */
+body[data-dsh-skin="editorial-paper"] [class*="_sidebarCol"] button[class*="_brand"] { border-bottom: 3px double var(--skin-ink) !important; }
+body[data-dsh-skin="editorial-paper"] :where(h1,h2,h3) { font-family: var(--serif); font-weight: 500; }
+body[data-dsh-skin="editorial-paper"] [class*="_sidebarCol"] button[class*="_newSession"] { background: var(--skin-ink) !important; color: var(--skin-bg) !important; border-color: var(--skin-ink) !important; }
+body[data-dsh-skin="editorial-paper"] :where(blockquote) { font-family: var(--serif); font-style: italic; }
+
+/* === Fine-grained polish === */
+body[data-dsh-skin="editorial-paper"] [class*="_centerCol"] {
+  background-color: var(--skin-bg) !important;
+  background-image: radial-gradient(ellipse 90% 55% at 50% 0%, color-mix(in srgb, var(--skin-ink) 3.5%, transparent), transparent 68%) !important;
+}
+body[data-dsh-skin="editorial-paper"] [class*="_composerStack"] :is([class$="_card"], [class*="_card "]) {
+  position: relative;
+  border-top: 3px double var(--skin-ink) !important;
+}
+body[data-dsh-skin="editorial-paper"] [class*="_composerStack"] :is([class$="_card"], [class*="_card "])::before {
+  content: "";
+  position: absolute;
+  inset: -3px auto auto 0;
+  width: 34px;
+  height: 3px;
+  background: var(--skin-accent);
+  pointer-events: none;
+}
+body[data-dsh-skin="editorial-paper"] [class*="_sidebarCol"] [role="treeitem"][aria-selected="true"] {
+  box-shadow: inset 3px 0 var(--skin-accent) !important;
+  font-family: var(--serif, Georgia, serif);
+}
+@media (hover: hover) {
+  body[data-dsh-skin="editorial-paper"] [class*="_sidebarCol"] button[class*="_newSession"]:hover {
+    background: var(--skin-action) !important;
+    color: var(--skin-on-action) !important;
+    border-color: var(--skin-action) !important;
+  }
+}
+/* === End fine-grained polish === */
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-dsh-skin="editorial-paper"] *, body[data-dsh-skin="editorial-paper"] *::before, body[data-dsh-skin="editorial-paper"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Preserve switch affordance and align selection geometry with the skin. */
+body[data-dsh-skin="editorial-paper"] :where(button[role="switch"]) { border-radius: 999px !important; }
+body[data-dsh-skin="editorial-paper"] :where([class*="_sidebarCol"] [role="treeitem"]) { border-radius: var(--skin-radius); }
+
+/* Focus must remain visible above every signature surface rule. */
+body[data-dsh-skin="editorial-paper"] [class*="_composerStack"] :is([class$="_card"], [class*="_card "]):focus-within {
+  border-color: var(--skin-focus) !important;
+  box-shadow: 0 0 0 1px var(--skin-focus), var(--skin-shadow) !important;
+}
+body[data-dsh-skin="editorial-paper"] [class*="_composerStack"] [class*="_titleGroup"] > span:first-child { font-family: var(--serif); font-weight: 500; letter-spacing: .01em; }
+
+/* Reading desk: newsprint rules and a hierarchy that continues inside a reply. */
+body[data-dsh-skin="editorial-paper"] {
+  --skin-settings-surface: #F9F3E7;
+  --skin-popup: #FFF8EA;
+  --skin-command-surface: #FBF4E7;
+  --skin-code-header: #F2E9D9;
+  --skin-selected-surface: #F5E4D7;
+  --skin-selection-mark: inset 2px 0 var(--skin-action);
+  --skin-popup-shadow: 0 0 0 1px var(--skin-line), 0 4px 0 #4231221A;
+}
+body[data-dsh-skin="editorial-paper"][data-ds-dark-theme] {
+  --skin-settings-surface: #30262D;
+  --skin-popup: #3B2A34;
+  --skin-command-surface: #362830;
+  --skin-code-header: #392B32;
+  --skin-selected-surface: #4C313B;
+  --skin-popup-shadow: 0 0 0 1px var(--skin-line), 0 4px 0 #0A060963;
+}
+body[data-dsh-skin="editorial-paper"] :where(
+  [class*="_composerHero"] [class*="_titleGroup"],
+  [role="dialog"][data-shortcut-modal="settings"] > [class*="_navTitle"]
+) {
+  font-family: var(--serif);
+  border-block-start: 3px double var(--skin-ink);
+  border-block-end: 1px solid var(--skin-line);
+  padding-block: .3em;
+}
+body[data-dsh-skin="editorial-paper"] [data-menu-material]:not([data-trigger-menu]) {
+  border-block-start: 3px double var(--skin-action);
+  border-radius: 0;
+}
+body[data-dsh-skin="editorial-paper"] [data-text-interaction-source] > :is(h1,h2,h3) {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: .015em;
+  border-block-start: 3px double var(--skin-ink);
+  padding-block-start: .42em;
+}
+body[data-dsh-skin="editorial-paper"] [data-text-interaction-source] > p {
+  line-height: 1.75;
+  margin-block: .8em;
+}
+body[data-dsh-skin="editorial-paper"] [data-text-interaction-source] [data-code-wrap] {
+  border-radius: 0;
+  border-block-start: 2px solid var(--skin-action);
+}

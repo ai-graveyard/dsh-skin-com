@@ -1,0 +1,63 @@
+{
+  "slug": "braun-control",
+  "order": 1,
+  "name": "Braun Control",
+  "nameZh": "工业控制",
+  "tagline": "Precision in every detail.",
+  "description": "Warm grey instruments, precise rules and a single orange action.",
+  "author": {
+    "name": "DSH Skin",
+    "url": "https://github.com/ai-graveyard/dsh-skin"
+  },
+  "license": "MIT",
+  "compatibility": "DeepSeek Harness Desktop 0.2.0-rc.2",
+  "verifiedAt": "2026-10-04",
+  "verifiedStates": [
+    "Bundle lifecycle",
+    "Text and focus contrast",
+    "Package validation",
+    "Installed runtime matches source",
+    "Native desktop composer and focus",
+    "Native General settings and appearance modes",
+    "Native dropdown",
+    "Native rich conversation and half-screen layout",
+    "Native plugin details and reactivation"
+  ],
+  "style": [
+    "braun",
+    "Light"
+  ],
+  "colors": [
+    "#F7F7F7",
+    "#1A1A1A",
+    "#E8500A"
+  ],
+  "preview": {
+    "label": "BRAUN CONTROL",
+    "surface": "#FFFFFF",
+    "layer": "#EFEFEF",
+    "line": "#C9C9C9",
+    "muted": "#626262",
+    "radius": 3,
+    "cardRadius": 4,
+    "onAccent": "#FFFFFF"
+  },
+  "official": true,
+  "featured": true,
+  "designPattern": "braun",
+  "dark": {
+    "colors": [
+      "#191B1D",
+      "#F1EFEA",
+      "#F88B56"
+    ],
+    "preview": {
+      "surface": "#232629",
+      "layer": "#202326",
+      "line": "#565A5E",
+      "muted": "#BBB9B5",
+      "onAccent": "#20140E"
+    }
+  },
+  "category": "classic"
+}

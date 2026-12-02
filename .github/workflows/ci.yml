@@ -1,0 +1,136 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version:
+          - 22.19.0
+          - 24.x
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ matrix.node-version }}
+          package-manager-cache: false
+
+      - name: Enable pnpm
+        run: corepack enable
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Validate generated bundle and lifecycle
+        run: pnpm run check
+
+      - name: Build static site
+        run: pnpm run build
+
+      - name: Inspect the dsh-skin package
+        env:
+          npm_config_cache: ${{ runner.temp }}/npm-cache
+        run: pnpm run pack:plugin
+
+      - name: Build versioned release assets
+        id: skin-release
+        if: matrix.node-version == '22.19.0'
+        env:
+          npm_config_cache: ${{ runner.temp }}/npm-cache
+        run: |
+          pnpm run release:assets
+          archive=$(node -p "require('./dist/releases/release-manifest.json').artifacts[0].filename")
+          echo "archive=$archive" >> "$GITHUB_OUTPUT"
+
+      - name: Upload release assets
+        if: matrix.node-version == '22.19.0'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dsh-skin-release-assets
+          path: |
+            dist/releases/${{ steps.skin-release.outputs.archive }}
+            dist/releases/SHA256SUMS
+            dist/releases/release-manifest.json
+          if-no-files-found: error
+          retention-days: 14
+
+  # PR 和非 main 分支只做校验。main 校验全部通过后，才串行部署生产站点。
+  deploy:
+    name: Deploy to server
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: production-deploy
+      cancel-in-progress: false
+
+    steps:
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.EC2_KNOWN_HOSTS }}
+        run: |
+          if [ -z "${SSH_KEY}" ] || [ -z "${SSH_KNOWN_HOSTS}" ]; then
+            echo "Organization-level EC2 SSH secrets are not available to this repository"
+            exit 1
+          fi
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "${SSH_KEY}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "${SSH_KNOWN_HOSTS}" > ~/.ssh/known_hosts
+
+      # DEPLOY_PATH 是项目独立的仓库 checkout；EC2_* 复用组织级 Secrets。
+      # 服务器执行容器化部署，Compose 默认映射宿主机 8092 到容器 80。
+      - name: Deploy on server
+        env:
+          REPOSITORY_PATH: ${{ secrets.DEPLOY_PATH }}
+          SSH_HOST: ${{ secrets.EC2_HOST }}
+          SSH_PORT: ${{ secrets.EC2_PORT }}
+          SSH_USER: ${{ secrets.EC2_USER }}
+        run: |
+          if [ -z "${REPOSITORY_PATH}" ]; then
+            echo "Repository-level DEPLOY_PATH must be configured"
+            exit 1
+          fi
+          if [ -z "${SSH_HOST}" ] || [ -z "${SSH_PORT}" ] || [ -z "${SSH_USER}" ]; then
+            echo "Organization-level EC2 connection secrets are not available to this repository"
+            exit 1
+          fi
+          printf -v repository_path_q '%q' "${REPOSITORY_PATH}"
+          ssh -p "${SSH_PORT}" \
+            -i ~/.ssh/deploy_key \
+            -o BatchMode=yes \
+            -o ConnectTimeout=15 \
+            -o StrictHostKeyChecking=yes \
+            "${SSH_USER}@${SSH_HOST}" \
+            "cd ${repository_path_q} && git pull --ff-only origin main && make deploy"
+
+      - name: Post-deploy smoke check
+        env:
+          SMOKE_URL: ${{ vars.SITE_ORIGIN || 'https://dshskin.com' }}
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if curl -fsS --max-time 15 "${SMOKE_URL%/}/" > /dev/null; then
+              echo "Public site smoke check passed"
+              exit 0
+            fi
+            echo "Site is not ready; retrying (${attempt}/5)..."
+            sleep 5
+          done
+          echo "Post-deploy smoke check failed"
+          exit 1
