@@ -2,7 +2,8 @@
   "name": "dsh-skin-com",
   "version": "0.1.0",
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   },
   "description": "Classic and featured switchable themes for DeepSeek Harness Desktop.",
   "type": "module",
@@ -35,12 +36,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ai-graveyard/dsh-skin.git",
+    "url": "git+https://github.com/ai-graveyard/dsh-skin-com.git",
     "directory": "plugin"
   },
   "homepage": "https://dshskin.com",
   "bugs": {
-    "url": "https://github.com/ai-graveyard/dsh-skin/issues"
+    "url": "https://github.com/ai-graveyard/dsh-skin-com/issues"
   },
   "engines": {
     "node": "^22.19.0 || >=24.0.0"

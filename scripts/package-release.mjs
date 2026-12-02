@@ -20,7 +20,7 @@ const { stdout } = await run('npm', ['pack', './plugin', '--json', ...packOption
   cwd: root,
   env: {
     ...process.env,
-    npm_config_cache: process.env.npm_config_cache ?? join(tmpdir(), 'dsh-skin-npm-cache'),
+    npm_config_cache: process.env.npm_config_cache ?? join(tmpdir(), 'dsh-skin-com-npm-cache'),
   },
 })
 const packResult = JSON.parse(stdout)

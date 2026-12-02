@@ -7,7 +7,7 @@ Click a theme preview card to apply it immediately. Your last selection is saved
 点击主题预览卡片即可切换外观，插件会自动记住上次选择，并随客户端浅色、深色或跟随系统设置自动切换。
 
 - **Theme Gallery / 主题预览**: https://dshskin.com
-- **Source / 源码仓库**: https://github.com/ai-graveyard/dsh-skin
+- **Source / 源码仓库**: https://github.com/ai-graveyard/dsh-skin-com
 
 ## Install / 安装
 

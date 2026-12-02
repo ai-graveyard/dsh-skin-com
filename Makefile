@@ -3,9 +3,9 @@ SHELL := /bin/bash
 .ONESHELL:
 .DEFAULT_GOAL := help
 
-IMAGE := ai-graveyard/dsh-skin
+IMAGE := ai-graveyard/dsh-skin-com
 VERSION := latest
-PRUNE_LABEL := com.ai-graveyard.project=dsh-skin
+PRUNE_LABEL := com.ai-graveyard.project=dsh-skin-com
 APP_PORT ?= 8092
 export APP_PORT
 
@@ -35,7 +35,7 @@ deploy:
 	echo "Building and starting $(IMAGE):$(VERSION) on port $(APP_PORT)..."
 	if ! docker compose up -d --build --wait --wait-timeout 90; then
 		docker compose ps || true
-		docker compose logs --tail=200 dsh-skin || true
+		docker compose logs --tail=200 dsh-skin-com || true
 		exit 1
 	fi
 	docker image prune -f --filter "label=$(PRUNE_LABEL)"

@@ -40,7 +40,7 @@ jobs:
       - name: Build static site
         run: pnpm run build
 
-      - name: Inspect the dsh-skin package
+      - name: Inspect the dsh-skin-com package
         env:
           npm_config_cache: ${{ runner.temp }}/npm-cache
         run: pnpm run pack:plugin
@@ -59,7 +59,7 @@ jobs:
         if: matrix.node-version == '22.19.0'
         uses: actions/upload-artifact@v4
         with:
-          name: dsh-skin-release-assets
+          name: dsh-skin-com-release-assets
           path: |
             dist/releases/${{ steps.skin-release.outputs.archive }}
             dist/releases/SHA256SUMS

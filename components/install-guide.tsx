@@ -3,8 +3,11 @@ import { useSitePreferences } from "@/components/site-preferences";
 import { useState } from "react";
 import type { Skin } from "@/lib/skins";
 import { CopyCommand } from "@/components/copy-command";
+import { repositoryUrl } from "@/lib/site";
 import plugin from "@/plugin/package.json";
 
+const archive = `${plugin.name}-${plugin.version}.tgz`;
+const downloadUrl = `${repositoryUrl}/releases/download/v${plugin.version}/${archive}`;
 const themePickerScreenshot = `/install/theme-picker-macos.png?v=${plugin.version}`;
 
 export function InstallGuide({ skin }: { skin?: Skin }) {
@@ -68,6 +71,16 @@ export function InstallGuide({ skin }: { skin?: Skin }) {
             <CopyCommand
               command={`${cli} plugin --profile desktop add ${plugin.name}`}
             />
+            <details className="install-troubleshooting">
+              <summary>{t("使用安装包")}</summary>
+              <div>
+                <p>
+                  <a href={downloadUrl}>{t("下载安装包")} · v{plugin.version}</a>
+                </p>
+                <p>{t("在安装包所在的目录打开终端，运行以下命令。")}</p>
+                <CopyCommand command={`${cli} plugin --profile desktop add ./${archive}`} />
+              </div>
+            </details>
           </div>
         </li>
         <li>
@@ -112,7 +125,7 @@ export function InstallGuide({ skin }: { skin?: Skin }) {
         <div>
           <p>
             {t(
-              "用过旧版单主题插件时，请先在插件列表中停用旧插件。完全退出客户端后，可用以下命令查看安装列表。",
+              "完全退出客户端后，可用以下命令查看安装列表。",
             )}
           </p>
           <CopyCommand command={`${cli} plugin --profile desktop list --depth 0`} />

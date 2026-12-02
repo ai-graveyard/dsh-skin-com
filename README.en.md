@@ -37,7 +37,7 @@ Open DeepSeek Harness once, then quit it completely. Set up `dsh` using Manage d
 dsh plugin --profile desktop add dsh-skin-com
 ```
 
-Or download the [Skin Collection 0.1.0 archive](https://github.com/ai-graveyard/dsh-skin/releases/download/v0.1.0/dsh-skin-com-0.1.0.tgz) and run this command from the folder containing the archive:
+Or download the [Skin Collection 0.1.0 archive](https://github.com/ai-graveyard/dsh-skin-com/releases/download/v0.1.0/dsh-skin-com-0.1.0.tgz) and run this command from the folder containing the archive:
 
 ```sh
 dsh plugin --profile desktop add ./dsh-skin-com-0.1.0.tgz
@@ -45,7 +45,7 @@ dsh plugin --profile desktop add ./dsh-skin-com-0.1.0.tgz
 
 On macOS, the bundled command is `/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh`.
 
-Reopen the client and enable and open **Skin Collection** in Plugins. Click a theme preview to apply it immediately. The active card has a checkmark, and your last choice is saved on this device. Choose **Original appearance** to restore the default palette. If you installed earlier single-theme plugins, disable them once before using Skin Collection.
+Reopen the client and enable and open **Skin Collection** in Plugins. Click a theme preview to apply it immediately. The active card has a checkmark, and your last choice is saved on this device. Choose **Original appearance** to restore the default palette.
 
 ```sh
 dsh plugin --profile desktop remove dsh-skin-com

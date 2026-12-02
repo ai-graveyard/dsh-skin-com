@@ -48,7 +48,7 @@ DeepSeek Harness Desktop 的主题插件。内置 10 套经典风格和 10 套�
 dsh plugin --profile desktop add dsh-skin-com
 ```
 
-也可下载 [皮肤大全 0.1.0 安装包](https://github.com/ai-graveyard/dsh-skin/releases/download/v0.1.0/dsh-skin-com-0.1.0.tgz) 离线安装，在安装包所在目录运行：
+也可下载 [皮肤大全 0.1.0 安装包](https://github.com/ai-graveyard/dsh-skin-com/releases/download/v0.1.0/dsh-skin-com-0.1.0.tgz) 离线安装，在安装包所在目录运行：
 
 ```sh
 dsh plugin --profile desktop add ./dsh-skin-com-0.1.0.tgz
@@ -56,7 +56,7 @@ dsh plugin --profile desktop add ./dsh-skin-com-0.1.0.tgz
 
 macOS 也可直接使用 `"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"` 替换 `dsh`。重新打开客户端，在「插件」中启用并打开 **皮肤大全**。点击主题预览卡片即可切换外观，当前主题带有勾选标记。客户端重启后会读取这台设备上的上次选择。
 
-使用过旧版单主题插件时，在「插件」里停用那些插件一次，再通过皮肤大全选择主题。选择「原生外观」即可恢复默认样式。
+选择「原生外观」即可恢复默认样式。
 
 ## 卸载
 
@@ -88,7 +88,7 @@ pnpm run release:assets
 
 静态文件输出到 `out/`，可直接部署到任意静态托管平台。`plugin/client.js` 是提交到仓库的生成文件。CI 会在 Node.js 22.19 与 24 上检查站点构建、生成结果、插件生命周期和发布包清单。
 
-插件和网站构建时会扫描 `plugin/skins/*/skin.json`。CI 会把本次安装包和校验文件保存为 `dsh-skin-release-assets` artifact。`main` 分支的 CI 全部通过后，会通过 SSH 触发容器化部署；独立的每小时监控会检查首页、详情页和 sitemap。服务器只需要预先克隆本仓库并安装 Docker Engine 与 Docker Compose；Node.js、pnpm、静态构建和 Nginx 都封装在镜像内。
+插件和网站构建时会扫描 `plugin/skins/*/skin.json`。CI 会把本次安装包和校验文件保存为 `dsh-skin-com-release-assets` artifact。`main` 分支的 CI 全部通过后，会通过 SSH 触发容器化部署；独立的每小时监控会检查首页、详情页和 sitemap。服务器只需要预先克隆本仓库并安装 Docker Engine 与 Docker Compose；Node.js、pnpm、静态构建和 Nginx 都封装在镜像内。
 
 | 配置 | 级别 | 用途 |
 | --- | --- | --- |

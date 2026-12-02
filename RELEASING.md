@@ -13,7 +13,7 @@ The publishable package is `plugin/` (`dsh-skin-com`). The private root package 
    shasum -a 256 -c SHA256SUMS
    ```
 
-   `release-manifest.json` lists the current `dsh-skin-com-<version>.tgz`. Retain older tarballs if a desktop profile refers to them. CI uploads the current archive and its checksum and manifest as `dsh-skin-release-assets`.
+   `release-manifest.json` lists the current `dsh-skin-com-<version>.tgz`. Retain older tarballs if a desktop profile refers to them. CI uploads the current archive and its checksum and manifest as `dsh-skin-com-release-assets`.
 
 4. Open DeepSeek Harness Desktop once, then quit completely. Install the generated tarball with the bundled desktop `dsh` command. Run this example from the repository root.
 
@@ -25,7 +25,7 @@ The publishable package is `plugin/` (`dsh-skin-com`). The private root package 
    On macOS, the bundled command is `/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh`. Manage dsh command in the application menu also configures the command. Use an isolated profile for acceptance when possible.
 
 5. Reopen the client and open **Plugins → Skin Collection**. Check theme switching, restoring the original appearance, restart persistence, and disable/re-enable. Verify composer focus, settings and dropdowns, rich conversations and narrow layouts whenever theme styles change. Record the client build and the checks completed in [DESKTOP-QA.md](./DESKTOP-QA.md).
-6. Publish the GitHub release using the archive named in the manifest. For npm, publish that same verified tarball as `dsh-skin-com`. Git tags, GitHub releases, npm publication and site deployment are separate actions.
+6. Attach the archive named in the manifest, `SHA256SUMS` and `release-manifest.json` to the GitHub release. Publish that same verified tarball as `dsh-skin-com` to `https://registry.npmjs.org/`. Verify both install sources before deploying website instructions for the new version.
 
 ## Site deployment
 

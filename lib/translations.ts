@@ -89,6 +89,10 @@ export const english: Record<string, string> = {
     "Set up the dsh command using the client’s Manage dsh command… menu first. On Windows, use PowerShell.",
   "打开终端，运行以下命令。一个插件包含全部主题。":
     "Open a terminal and run this command. One plugin includes every theme.",
+  使用安装包: "Install from an archive",
+  下载安装包: "Download the archive",
+  "在安装包所在的目录打开终端，运行以下命令。":
+    "Open a terminal in the folder containing the archive and run this command.",
   "在客户端选择主题": "Choose a theme in the client",
   "重新打开 DeepSeek Harness，在插件列表中启用并打开皮肤大全。": "Reopen DeepSeek Harness, then enable and open Skin Collection in Plugins.",
   "点击主题预览卡片，切换立即生效。": "Click a theme preview to apply it immediately.",
@@ -102,7 +106,7 @@ export const english: Record<string, string> = {
   "macOS 客户端实拍。带勾的是当前主题。": "Screenshot from the macOS app. The checkmark shows the active theme.",
   查看大图: "View full size",
   "安装检查、卸载与常见问题": "Verification, removal & troubleshooting",
-  "用过旧版单主题插件时，请先在插件列表中停用旧插件。完全退出客户端后，可用以下命令查看安装列表。": "If you used an earlier single-theme plugin, disable it in Plugins first. Quit the client completely before listing installed packages.",
+  "完全退出客户端后，可用以下命令查看安装列表。": "Quit the client completely before listing installed packages.",
   "选「原生外观」即可恢复默认样式。要卸载皮肤大全，可运行：": "Choose Original appearance to restore the default style. To uninstall Skin Collection, run:",
   "提示 dsh 命令不存在？请在客户端菜单「管理 dsh 命令…」中配置命令，或在 macOS 使用上方默认安装路径。": "Command not found? Set up dsh using the client’s Manage dsh Command menu, or use the macOS path above.",
   "给每天使用的工具，一点自己的风格。":

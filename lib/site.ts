@@ -1,4 +1,4 @@
-export const repositoryUrl = "https://github.com/ai-graveyard/dsh-skin";
+export const repositoryUrl = "https://github.com/ai-graveyard/dsh-skin-com";
 const configuredOrigin = process.env.NEXT_PUBLIC_SITE_ORIGIN?.trim();
 const cleanedOrigin = configuredOrigin ? configuredOrigin.replace(/\/+$/, "") : "";
 export const siteOrigin = cleanedOrigin.length > 0 ? cleanedOrigin : "https://dshskin.com";

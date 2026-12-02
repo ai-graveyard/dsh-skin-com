@@ -16,7 +16,7 @@ RUN pnpm run build
 
 FROM nginx:1.27-alpine AS runner
 
-LABEL com.ai-graveyard.project=dsh-skin
+LABEL com.ai-graveyard.project=dsh-skin-com
 
 COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/out /usr/share/nginx/html
