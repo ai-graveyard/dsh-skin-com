@@ -99,6 +99,8 @@ pnpm run release:assets
 
 服务器端实际执行 `make deploy`：以 fast-forward 方式拉取 `origin/main`，构建两阶段 Docker 镜像，使用 Compose 重建容器并等待健康检查通过。生产容器默认映射宿主机 `8092` 到容器 Nginx 的 `80`；如需临时覆盖，可在服务器执行 `APP_PORT=<端口> make deploy`。镜像清理使用本项目专属 label，不会全局清理共享服务器上的其他项目镜像。
 
+站点通过 `robots.txt` 公布 `/sitemap.xml`。如需提交 IndexNow，在生产 checkout 的 `.indexnow/` 下保存 `<32 位十六进制验证值>.txt`，文件内容为验证值。Compose 会只读挂载该目录，Nginx 从站点根路径提供验证文件。
+
 ## 仓库结构
 
 ```text

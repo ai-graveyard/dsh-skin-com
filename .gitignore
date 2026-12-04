@@ -9,6 +9,7 @@ screenshots/
 .playwright-cli/
 .env
 .env.*
+.indexnow/
 !.env.example
 coverage/
 dist/
