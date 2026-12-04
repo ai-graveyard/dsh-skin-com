@@ -2,7 +2,7 @@
 
 [English](./README.en.md) | 简体中文
 
-DeepSeek Harness Desktop 的主题插件。内置 10 套经典风格和 10 套特色形象，均随 Harness 外观自动切换明暗。[dshskin.com](https://dshskin.com) 展示皮肤预览。
+DeepSeek Harness Desktop 的主题插件。内置 10 套经典风格和 10 套特色形象，均随 Harness 外观自动切换明暗。[dshskin.com](https://dshskin.com) 展示皮肤预览，另有独立的[安装指南](https://dshskin.com/install)。
 
 > 这是非官方社区项目，与 DeepSeek、Braun 或 Dieter Rams 没有隶属或授权关系。项目只借鉴工业设计语言，不包含 Braun 的商标、产品图或专有素材。
 
@@ -88,7 +88,7 @@ pnpm run release:assets
 
 静态文件输出到 `out/`，可直接部署到任意静态托管平台。`plugin/client.js` 是提交到仓库的生成文件。CI 会在 Node.js 22.19 与 24 上检查站点构建、生成结果、插件生命周期和发布包清单。
 
-插件和网站构建时会扫描 `plugin/skins/*/skin.json`。CI 会把本次安装包和校验文件保存为 `dsh-skin-com-release-assets` artifact。`main` 分支的 CI 全部通过后，会通过 SSH 触发容器化部署；独立的每小时监控会检查首页、详情页和 sitemap。服务器只需要预先克隆本仓库并安装 Docker Engine 与 Docker Compose；Node.js、pnpm、静态构建和 Nginx 都封装在镜像内。
+插件和网站构建时会扫描 `plugin/skins/*/skin.json`。CI 会把本次安装包和校验文件保存为 `dsh-skin-com-release-assets` artifact。`main` 分支的 CI 全部通过后，会通过 SSH 触发容器化部署；每小时检查中英文首页、安装页、详情页、robots.txt 和 sitemap。服务器只需要预先克隆本仓库并安装 Docker Engine 与 Docker Compose；Node.js、pnpm、静态构建和 Nginx 都封装在镜像内。
 
 | 配置 | 级别 | 用途 |
 | --- | --- | --- |

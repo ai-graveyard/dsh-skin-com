@@ -1,14 +1,14 @@
 "use client";
-import { PageTitle, useSitePreferences } from "@/components/site-preferences";
+import { useSitePreferences } from "@/components/site-preferences";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { HeroShowcase } from "@/components/hero-showcase";
 import { SkinGallery } from "@/components/skin-gallery";
 import { InstallGuide } from "@/components/install-guide";
 import type { Skin } from "@/lib/skins";
-import { contributingUrl, repositoryUrl } from "@/lib/site";
+import { contributingUrl, localizedPath, repositoryUrl } from "@/lib/site";
 export function HomeContent({ skins }: { skins: Skin[] }) {
-  const { t } = useSitePreferences();
+  const { t, locale } = useSitePreferences();
   const showcase = [
     "frosted-tide",
     "alpine-light",
@@ -17,8 +17,7 @@ export function HomeContent({ skins }: { skins: Skin[] }) {
   ].flatMap((slug) => skins.filter((s) => s.slug === slug));
   return (
     <div className="shell">
-      <PageTitle />
-      <SiteHeader />
+      <SiteHeader pathname="/" />
       <main id="main-content">
         <section className="home-hero" aria-labelledby="hero-title">
           <div className="hero-copy">
@@ -64,7 +63,7 @@ export function HomeContent({ skins }: { skins: Skin[] }) {
         <div className="intro-strip">
           <p>
             <strong>{t("DSH Skin 是什么？")}</strong>
-            {t("内置全部主题的 DeepSeek Harness 桌面插件。")}
+            {t("DSH Skin 是免费开源的 DeepSeek Harness 桌面主题插件。安装「皮肤大全」后，可在客户端预览、切换皮肤或恢复原生外观。")}
           </p>
           <span>
             {t("安装皮肤大全")}
@@ -116,7 +115,9 @@ export function HomeContent({ skins }: { skins: Skin[] }) {
             <p>
               {t("通过客户端自带的插件命令安装。")}
               <br />
-              {t("照着下面的步骤，就能开始使用。")}
+              <a href={localizedPath("/install", locale)} className="text-link">
+                {t("查看完整安装与卸载指南")}
+              </a>
             </p>
           </div>
           <InstallGuide />

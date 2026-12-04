@@ -1,4 +1,6 @@
-// Chinese source strings are also the static-render fallback.
+export const installDescription = "安装皮肤大全插件（dsh-skin-com），即可在 DeepSeek Harness 桌面客户端切换主题。这里有 macOS、Windows 和 Linux 的安装命令，以及恢复默认外观和卸载的步骤。";
+export const installTitle = "如何安装 DeepSeek Harness 桌面皮肤";
+// The site uses Chinese source strings as translation keys.
 export const english: Record<string, string> = {
   "为 DeepSeek Harness 桌面端而作": "MADE FOR DEEPSEEK HARNESS DESKTOP",
   "给 Harness，": "Your Harness.",
@@ -15,7 +17,15 @@ export const english: Record<string, string> = {
   随时停用恢复: "Easy to switch back",
   一行命令安装: "One-command install",
   "DSH Skin 是什么？": "What is DSH Skin?",
-  "内置全部主题的 DeepSeek Harness 桌面插件。": "A DeepSeek Harness Desktop plugin with every theme included.",
+  "DSH Skin 是免费开源的 DeepSeek Harness 桌面主题插件。安装「皮肤大全」后，可在客户端预览、切换皮肤或恢复原生外观。":
+    "DSH Skin is a free, open-source theme plugin for DeepSeek Harness Desktop. Install Skin Collection to preview or switch skins and restore the original appearance.",
+  "查看完整安装与卸载指南": "Read the full installation and removal guide",
+  [installTitle]: "How to install DeepSeek Harness Desktop skins",
+  [installDescription]:
+    "Install Skin Collection (dsh-skin-com) to switch themes in DeepSeek Harness Desktop. Find installation commands for macOS, Windows and Linux, plus steps to restore the original appearance and uninstall the plugin.",
+  "安装步骤": "Installation steps",
+  "皮肤大全 v0.1.0 已在 macOS 的 DeepSeek Harness Desktop 0.2.2-rc.5 上验证安装与主题切换。Windows 和 Linux 的实机结果尚未记录。":
+    "Installation and theme switching were verified for Skin Collection v0.1.0 on DeepSeek Harness Desktop 0.2.2-rc.5 for macOS. Desktop verification for Windows and Linux has not been recorded.",
   "THE COLLECTION / 皮肤集": "THE COLLECTION",
   "一样的工具。": "Same tools.",
   "不一样的心情。": "A different feeling.",

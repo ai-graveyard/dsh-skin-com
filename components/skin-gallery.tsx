@@ -2,6 +2,7 @@
 import { useSitePreferences } from "@/components/site-preferences";
 import Link from "next/link";
 import { useState } from "react";
+import { localizedPath } from "@/lib/site";
 import type { Skin } from "@/lib/skins";
 import { defaultPreviewPalette, isDarkSkin, skinDisplay } from "@/lib/skin-display";
 import { SkinPreview } from "@/components/skin-preview";
@@ -81,7 +82,7 @@ export function SkinGallery({ skins }: { skins: Skin[] }) {
                 <Link
                   className="skin-card glass"
                   key={skin.slug}
-                  href={`/skins/${skin.slug}`}
+                  href={localizedPath(`/skins/${skin.slug}`, locale)}
                   aria-label={`${t("查看并安装")} ${skinName(skin)}`}
                 >
                   <div

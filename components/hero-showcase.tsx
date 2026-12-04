@@ -2,11 +2,12 @@
 import { useSitePreferences } from "@/components/site-preferences";
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { localizedPath } from "@/lib/site";
 import type { Skin } from "@/lib/skins";
 import { SkinPreview } from "@/components/skin-preview";
 import { SkinIcon } from "@/components/skin-icon";
 export function HeroShowcase({ skins }: { skins: Skin[] }) {
-  const { t, skinName } = useSitePreferences();
+  const { t, skinName, locale } = useSitePreferences();
   const [selected, setSelected] = useState(skins[0]);
   const frameRef = useRef<HTMLDivElement>(null);
   const animationRef = useRef<number | null>(null);
@@ -96,7 +97,7 @@ export function HeroShowcase({ skins }: { skins: Skin[] }) {
               {t("正在预览")}
               <strong>{skinName(selected)}</strong>
             </span>
-            <Link href={`/skins/${selected.slug}`}>
+            <Link href={localizedPath(`/skins/${selected.slug}`, locale)}>
               {t("查看并安装")}
               <span aria-hidden="true">↗</span>
             </Link>

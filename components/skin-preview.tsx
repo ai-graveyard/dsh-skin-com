@@ -12,7 +12,7 @@ export function SkinPreview({ skin, compact = false }: SkinPreviewProps) {
   const { t } = useSitePreferences();
   const { colors, preview } = defaultPreviewPalette(skin);
   return (
-    <div className="skin-preview-frame">
+    <div className="skin-preview-frame" data-nosnippet>
       <div
         className={`skin-preview skin-preview-${skin.slug}${compact ? " skin-preview-compact" : ""}`}
         style={

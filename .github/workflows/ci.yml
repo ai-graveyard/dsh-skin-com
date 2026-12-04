@@ -125,7 +125,10 @@ jobs:
           SMOKE_URL: ${{ vars.SITE_ORIGIN || 'https://dshskin.com' }}
         run: |
           for attempt in 1 2 3 4 5; do
-            if curl -fsS --max-time 15 "${SMOKE_URL%/}/" > /dev/null; then
+            if curl -fsS --max-time 15 "${SMOKE_URL%/}/" > /dev/null \
+              && curl -fsS --max-time 15 "${SMOKE_URL%/}/en/install" > /dev/null \
+              && sitemap=$(curl -fsS --max-time 15 "${SMOKE_URL%/}/sitemap.xml") \
+              && grep -Fq '/en/install</loc>' <<< "$sitemap"; then
               echo "Public site smoke check passed"
               exit 0
             fi

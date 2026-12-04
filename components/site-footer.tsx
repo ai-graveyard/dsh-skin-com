@@ -1,12 +1,12 @@
 "use client";
 import { useSitePreferences } from "@/components/site-preferences";
-import { contributingUrl, repositoryUrl } from "@/lib/site";
+import { contributingUrl, localizedPath, repositoryUrl } from "@/lib/site";
 export function SiteFooter() {
-  const { t } = useSitePreferences();
+  const { t, locale } = useSitePreferences();
   return (
     <footer className="site-footer">
       <div>
-        <a className="footer-brand" href="/">
+        <a className="footer-brand" href={localizedPath("/", locale)}>
           DSH Skin
         </a>
         <p>{t("给每天使用的工具，一点自己的风格。")}</p>
@@ -14,7 +14,7 @@ export function SiteFooter() {
       <div className="footer-links">
         <a href={repositoryUrl}>GitHub ↗</a>
         <a href={contributingUrl}>{t("贡献皮肤 ↗")}</a>
-        <a href="/#install">{t("安装指南")}</a>
+        <a href={localizedPath("/install", locale)}>{t("安装指南")}</a>
       </div>
       <p className="footer-note">
         {t(

@@ -618,6 +618,32 @@ h2 {
   border-radius: 30px;
   background: linear-gradient(145deg, #ffffff0e, #ffffff05);
 }
+.install-page-heading {
+  max-width: 48rem;
+}
+.install-page-heading h1 {
+  margin: 0 0 16px;
+  font-size: clamp(1.85rem, 5vw, 3.5rem);
+  line-height: 1.16;
+}
+.install-page-heading p,
+.install-platform p {
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+.install-platform + .install-platform {
+  margin-top: 24px;
+}
+.install-platform h4 {
+  margin: 0 0 8px;
+}
+.install-platform p {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+}
+.install-platform .command-block + p {
+  margin-top: 10px;
+}
 .install-options {
   display: flex;
   justify-content: space-between;
@@ -2379,7 +2405,7 @@ html {
   padding-left: 14px;
   border-left: 1px solid var(--stroke);
 }
-.preference-controls button {
+.preference-controls :is(button, a) {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2397,7 +2423,7 @@ html {
   letter-spacing: 0.03em;
 }
 @media (hover: hover) {
-  .preference-controls button:hover {
+  .preference-controls :is(button, a):hover {
     background: var(--glass);
     border-color: var(--stroke);
   }

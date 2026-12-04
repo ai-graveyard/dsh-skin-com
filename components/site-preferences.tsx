@@ -2,31 +2,30 @@
 
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { Skin } from "@/lib/skins";
+import { languageTags, localizedPath, type Locale } from "@/lib/site";
 import { english } from "@/lib/translations";
 
-type Locale = "zh" | "en";
 type Theme = "light" | "dark";
 type Preferences = {
   locale: Locale;
   theme: Theme;
-  setLocale: (locale: Locale) => void;
   setTheme: (theme: Theme) => void;
   t: (source: string) => string;
   skinName: (skin: Skin) => string;
 };
 const Context = createContext<Preferences | null>(null);
-export function SitePreferences({ children }: { children: React.ReactNode }) {
-  const [locale, updateLocale] = useState<Locale>("zh");
+export function SitePreferences({
+  children,
+  locale,
+}: { children: React.ReactNode; locale: Locale }) {
   const [ready, setReady] = useState(false);
   const [theme, updateTheme] = useState<Theme>("dark");
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     function sync() {
       let savedTheme: string | null = null;
-      let savedLocale: string | null = null;
       try {
         savedTheme = localStorage.getItem("dsh-theme");
-        savedLocale = localStorage.getItem("dsh-locale");
       } catch {
         /* Storage can be unavailable in private browsing. */
       }
@@ -37,7 +36,6 @@ export function SitePreferences({ children }: { children: React.ReactNode }) {
             ? "dark"
             : "light",
       );
-      updateLocale(savedLocale === "en" ? "en" : "zh");
     }
     sync();
     setReady(true);
@@ -49,22 +47,12 @@ export function SitePreferences({ children }: { children: React.ReactNode }) {
     };
   }, []);
   useEffect(() => {
-    document.documentElement.lang = locale === "zh" ? "zh-CN" : "en";
-    document.documentElement.dataset.locale = locale;
-  }, [locale]);
-  useEffect(() => {
     if (ready) document.documentElement.dataset.theme = theme;
   }, [theme, ready]);
   const value = useMemo<Preferences>(
     () => ({
       locale,
       theme,
-      setLocale(next) {
-        updateLocale(next);
-        try {
-          localStorage.setItem("dsh-locale", next);
-        } catch {}
-      },
       setTheme(next) {
         updateTheme(next);
         try {
@@ -97,31 +85,9 @@ export function SkipLink() {
     </a>
   );
 }
-export function PageTitle({ skin }: { skin?: Skin }) {
-  const { locale, skinName } = useSitePreferences();
-  useEffect(() => {
-    document.title = skin
-      ? `${skinName(skin)} — DSH Skin`
-      : locale === "en"
-        ? "DSH Skin — Skins for DeepSeek Harness Desktop"
-        : "DSH Skin — DeepSeek Harness 桌面皮肤库";
-    const description = document.querySelector('meta[name="description"]');
-    if (description)
-      description.setAttribute(
-        "content",
-        skin
-          ? locale === "en"
-            ? skin.description
-            : `${skinName(skin)}，DeepSeek Harness 桌面皮肤。查看预览与安装步骤。`
-          : locale === "en"
-            ? "Explore free, open-source skins for DeepSeek Harness Desktop. Preview styles and follow the installation guide."
-            : "为 DeepSeek Harness 桌面客户端挑选免费开源皮肤。预览不同风格，跟随安装指南，打造自己的工作区。",
-      );
-  }, [locale, skin, skinName]);
-  return null;
-}
-export function PreferenceControls() {
-  const { locale, theme, setLocale, setTheme } = useSitePreferences();
+export function PreferenceControls({ pathname }: { pathname: string }) {
+  const { locale, theme, setTheme } = useSitePreferences();
+  const alternate = locale === "zh" ? "en" : "zh";
   const themeLabel =
     locale === "zh"
       ? theme === "dark"
@@ -164,16 +130,16 @@ export function PreferenceControls() {
           )}
         </svg>
       </button>
-      <button
-        type="button"
+      <a
         className="language-toggle"
-        onClick={() => setLocale(locale === "zh" ? "en" : "zh")}
+        href={localizedPath(pathname, alternate)}
+        hrefLang={languageTags[alternate]}
         title={locale === "zh" ? "Switch to English" : "切换到中文"}
         aria-label={locale === "zh" ? "Switch to English" : "切换到中文"}
-        lang={locale === "zh" ? "en" : "zh-CN"}
+        lang={languageTags[alternate]}
       >
         {locale === "zh" ? "EN" : "中文"}
-      </button>
+      </a>
     </div>
   );
 }

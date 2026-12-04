@@ -1,5 +1,5 @@
 "use client";
-import { PageTitle, useSitePreferences } from "@/components/site-preferences";
+import { useSitePreferences } from "@/components/site-preferences";
 import Link from "next/link";
 import plugin from "@/plugin/package.json";
 import { InstallGuide } from "@/components/install-guide";
@@ -9,15 +9,14 @@ import { SkinPreview } from "@/components/skin-preview";
 import { SkinIcon } from "@/components/skin-icon";
 import type { Skin } from "@/lib/skins";
 import { defaultPreviewPalette, skinDisplay, isDarkSkin } from "@/lib/skin-display";
-import { repositoryUrl, skinsTreeUrl } from "@/lib/site";
+import { localizedPath, repositoryUrl, skinsTreeUrl } from "@/lib/site";
 export function SkinDetail({ skin, related }: { skin: Skin; related: Skin[] }) {
   const { t, skinName, locale } = useSitePreferences();
   return (
     <div className="shell">
-      <PageTitle skin={skin} />
-      <SiteHeader />
+      <SiteHeader pathname={`/skins/${skin.slug}`} />
       <main id="main-content">
-        <Link className="back-link" href="/#collection">
+        <Link className="back-link" href={localizedPath("/", locale) + "#collection"}>
           {t("← 浏览全部皮肤")}
         </Link>
         <article>
@@ -126,7 +125,9 @@ export function SkinDetail({ skin, related }: { skin: Skin; related: Skin[] }) {
               <p>
                 {t("皮肤大全已内置这套主题。")}
                 <br />
-                {t("安装后在插件里切换主题。")}
+                <a className="text-link" href={localizedPath("/install", locale)}>
+                  {t("查看完整安装与卸载指南")}
+                </a>
               </p>
             </div>
             <InstallGuide skin={skin} />
@@ -135,7 +136,7 @@ export function SkinDetail({ skin, related }: { skin: Skin; related: Skin[] }) {
         <section className="related-section">
           <div className="section-heading">
             <h2>{t("再看看其他风格")}</h2>
-            <Link className="text-link" href="/#collection">
+            <Link className="text-link" href={localizedPath("/", locale) + "#collection"}>
               {t("全部皮肤 ↗")}
             </Link>
           </div>
@@ -143,7 +144,7 @@ export function SkinDetail({ skin, related }: { skin: Skin; related: Skin[] }) {
             {related.map((s) => (
               <Link
                 className="related-card glass"
-                href={`/skins/${s.slug}`}
+                href={localizedPath(`/skins/${s.slug}`, locale)}
                 key={s.slug}
               >
                 <SkinIcon skin={s} className="related-icon" />

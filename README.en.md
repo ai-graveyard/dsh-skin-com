@@ -2,7 +2,7 @@
 
 [简体中文](./README.md) | English
 
-Skin Collection is a DeepSeek Harness Desktop theme plugin. Install it once and switch themes in the client. Browse previews at [dshskin.com](https://dshskin.com).
+Skin Collection is a DeepSeek Harness Desktop theme plugin. Install it once and switch themes in the client. Browse previews at [dshskin.com](https://dshskin.com/en) and follow the [installation guide](https://dshskin.com/en/install).
 
 > This is an unofficial community project. It is not affiliated with or endorsed by DeepSeek, Braun, or Dieter Rams. The project references an industrial design language and does not include Braun trademarks, product images, or proprietary assets.
 
@@ -71,7 +71,7 @@ pnpm run release:assets
 
 Theme sources live under `plugin/skins/`. Edit `skin.css` for structure, `tokens.json` and `tokens.dark.json` for the palettes, and `plugin/client-source.js` for the picker and runtime. Commit the regenerated `plugin/client.js` with its sources. `pnpm run release:assets` writes one archive, checksums and a manifest to `dist/releases/`. See [RELEASING.md](./RELEASING.md) for publication steps.
 
-The Next.js catalogue is statically exported to `out/`. It automatically discovers `plugin/skins/*/skin.json`. CI checks Node.js 22.19 and 24; successful validation on `main` triggers the SSH/Docker deployment. The hourly monitor checks the homepage, the Braun Control and Night Signal detail routes, and the sitemap. Git push, CI success and live deployment must be verified separately.
+The Next.js catalogue is statically exported to `out/`. It automatically discovers `plugin/skins/*/skin.json`. CI checks Node.js 22.19 and 24; successful validation on `main` triggers the SSH/Docker deployment. The hourly monitor checks both languages, installation and theme detail pages, robots.txt, and the sitemap. Git push, CI success and live deployment must be verified separately.
 
 Read [CONTRIBUTING.md](./CONTRIBUTING.md) before making changes. Report security issues through [SECURITY.md](./SECURITY.md); see [CHANGELOG.md](./CHANGELOG.md) for version history.
 
