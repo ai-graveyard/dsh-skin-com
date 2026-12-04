@@ -88,18 +88,20 @@ pnpm run release:assets
 
 静态文件输出到 `out/`，可直接部署到任意静态托管平台。`plugin/client.js` 是提交到仓库的生成文件。CI 会在 Node.js 22.19 与 24 上检查站点构建、生成结果、插件生命周期和发布包清单。
 
-插件和网站构建时会扫描 `plugin/skins/*/skin.json`。CI 会把本次安装包和校验文件保存为 `dsh-skin-com-release-assets` artifact。`main` 分支的 CI 全部通过后，会通过 SSH 触发容器化部署；每小时检查中英文首页、安装页、详情页、robots.txt 和 sitemap。服务器只需要预先克隆本仓库并安装 Docker Engine 与 Docker Compose；Node.js、pnpm、静态构建和 Nginx 都封装在镜像内。
+插件和网站构建时会扫描 `plugin/skins/*/skin.json`。CI 保存安装包和校验文件，并预检 Cloudflare 配置。每小时检查正式站的中英文首页、安装页、详情页、`robots.txt` 和 sitemap。
 
-| 配置 | 级别 | 用途 |
-| --- | --- | --- |
-| `EC2_HOST` / `EC2_PORT` / `EC2_USER` | 组织级 Secrets | 与 WeMatch 共用的 SSH 连接信息；组织设置中需允许本仓库使用 |
-| `EC2_SSH_KEY` / `EC2_KNOWN_HOSTS` | 组织级 Secrets | 与 WeMatch 共用的 SSH 私钥与服务器 host key |
-| `DEPLOY_PATH` | 仓库级 Secret | 服务器上的本项目 checkout 目录 |
-| `SITE_ORIGIN` | 可选仓库 Variable | smoke check 地址，默认 `https://dshskin.com` |
+## 网站发布
 
-服务器端实际执行 `make deploy`：以 fast-forward 方式拉取 `origin/main`，构建两阶段 Docker 镜像，使用 Compose 重建容器并等待健康检查通过。生产容器默认映射宿主机 `8092` 到容器 Nginx 的 `80`；如需临时覆盖，可在服务器执行 `APP_PORT=<端口> make deploy`。镜像清理使用本项目专属 label，不会全局清理共享服务器上的其他项目镜像。
+Cloudflare Workers 从 `out/` 提供正式站。用已授权的 Wrangler 会话发布网站：
 
-站点通过 `robots.txt` 公布 `/sitemap.xml`。如需提交 IndexNow，在生产 checkout 的 `.indexnow/` 下保存 `<32 位十六进制验证值>.txt`，文件内容为验证值。Compose 会只读挂载该目录，Nginx 从站点根路径提供验证文件。
+```sh
+pnpm run build
+pnpm dlx wrangler@4.156.0 deploy --autoconfig=false
+```
+
+HTTP 和 `www` 的跳转由 [独立 Worker](./deploy/cloudflare/redirect.wrangler.jsonc) 提供。只有修改跳转配置时才需要用 Wrangler 的 `--config` 指定该文件发布。Cloudflare 路由使用现有 DNS 记录，回滚至原源站时可移除这两个 Worker 的网站路由。
+
+站点通过 `robots.txt` 公布 `/sitemap.xml`。IndexNow 验证值保存在主 Worker 的 `INDEXNOW_KEY` Secret 中，验证文件从根路径提供。
 
 ## 仓库结构
 
@@ -114,9 +116,11 @@ plugin/
   skins/                主题及预览
 scripts/                元数据、配色、安装和打包校验
 deploy/
+  cloudflare/      正式网站的 IndexNow 与域名跳转
   nginx.conf       容器内静态路由、缓存与 404 配置
+wrangler.jsonc     Cloudflare 静态托管与正式路由
 Dockerfile         Node 构建 + Nginx 运行的两阶段镜像
-docker-compose.yml 生产容器与默认 8092 端口映射
+docker-compose.yml 容器与默认 8092 端口映射
 Makefile           本地容器操作与服务器部署入口
 .github/           CI、Issue 与 Pull Request 模板
 ```

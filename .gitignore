@@ -2,6 +2,7 @@
 node_modules/
 .pnpm-store/
 .next/
+.wrangler/
 out/
 *.tsbuildinfo
 *.tgz
@@ -9,7 +10,6 @@ screenshots/
 .playwright-cli/
 .env
 .env.*
-.indexnow/
 !.env.example
 coverage/
 dist/

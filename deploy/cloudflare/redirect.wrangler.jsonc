@@ -1,0 +1,11 @@
+{
+  "name": "dsh-skin-com-redirects",
+  "main": "./redirect.js",
+  "compatibility_date": "2026-12-04",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "http://dshskin.com/*", "zone_name": "dshskin.com" },
+    { "pattern": "www.dshskin.com/*", "zone_name": "dshskin.com" }
+  ]
+}

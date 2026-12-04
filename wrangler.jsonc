@@ -1,9 +1,14 @@
 {
   "name": "dsh-skin-com",
-  "compatibility_date": "2026-12-05",
+  "main": "./deploy/cloudflare/indexnow.js",
+  "compatibility_date": "2026-12-04",
   "workers_dev": true,
+  "routes": [
+    { "pattern": "https://dshskin.com/*", "zone_name": "dshskin.com" }
+  ],
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page"
   }

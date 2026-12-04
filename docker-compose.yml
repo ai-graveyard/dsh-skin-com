@@ -7,5 +7,3 @@ services:
     restart: unless-stopped
     ports:
       - "${APP_PORT:-8092}:80"
-    volumes:
-      - ./.indexnow:/var/lib/dsh-indexnow:ro

@@ -71,7 +71,18 @@ pnpm run release:assets
 
 Theme sources live under `plugin/skins/`. Edit `skin.css` for structure, `tokens.json` and `tokens.dark.json` for the palettes, and `plugin/client-source.js` for the picker and runtime. Commit the regenerated `plugin/client.js` with its sources. `pnpm run release:assets` writes one archive, checksums and a manifest to `dist/releases/`. See [RELEASING.md](./RELEASING.md) for publication steps.
 
-The Next.js catalogue is statically exported to `out/`. It automatically discovers `plugin/skins/*/skin.json`. CI checks Node.js 22.19 and 24; successful validation on `main` triggers the SSH/Docker deployment. The hourly monitor checks both languages, installation and theme detail pages, robots.txt, and the sitemap. Git push, CI success and live deployment must be verified separately.
+The Next.js catalogue is statically exported to `out/` and discovers `plugin/skins/*/skin.json` at build time. CI checks Node.js 22.19 and 24 and runs a Cloudflare deployment dry run. The hourly monitor checks both languages, installation and theme detail pages, `robots.txt`, and the sitemap.
+
+## Website deployment
+
+Build the site, then deploy it with an authenticated Wrangler session:
+
+```sh
+pnpm run build
+pnpm dlx wrangler@4.156.0 deploy --autoconfig=false
+```
+
+The [redirect Worker](./deploy/cloudflare/redirect.wrangler.jsonc) handles HTTP and `www` requests. Deploy it with Wrangler's `--config` option when its configuration changes. Production routes use the existing DNS records. Removing the website routes for both Workers returns public traffic to the previous origin. The main Worker serves the IndexNow verification file from its `INDEXNOW_KEY` secret.
 
 Read [CONTRIBUTING.md](./CONTRIBUTING.md) before making changes. Report security issues through [SECURITY.md](./SECURITY.md); see [CHANGELOG.md](./CHANGELOG.md) for version history.
 
