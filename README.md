@@ -92,14 +92,16 @@ pnpm run release:assets
 
 ## 网站发布
 
-Cloudflare Workers 从 `out/` 提供正式站。用已授权的 Wrangler 会话发布网站：
+Cloudflare Workers 从 `out/` 提供正式站。推送到 `main` 后，GitHub Actions 等两个 Node.js 校验任务通过，再发布本次构建并检查正式域名。发布任务使用仓库变量 `CLOUDFLARE_ACCOUNT_ID` 和仓库 Secret `CLOUDFLARE_API_TOKEN`。Token 只需要两个 DSH Skin Worker 的编辑权限。域名配置在 Cloudflare 侧单独管理。
+
+需要手动发布时，使用已授权的 Wrangler 会话：
 
 ```sh
 pnpm run build
 pnpm dlx wrangler@4.156.0 deploy --autoconfig=false
 ```
 
-HTTP 和 `www` 的跳转由 [独立 Worker](./deploy/cloudflare/redirect.wrangler.jsonc) 提供。只有修改跳转配置时才需要用 Wrangler 的 `--config` 指定该文件发布。Cloudflare 路由使用现有 DNS 记录，回滚至原源站时可移除这两个 Worker 的网站路由。
+HTTP 和 `www` 的跳转由 [独立 Worker](./deploy/cloudflare/redirect.wrangler.jsonc) 提供。手动发布跳转 Worker 时，用 Wrangler 的 `--config` 指定该配置文件。Cloudflare 路由使用代理 DNS 记录。
 
 站点通过 `robots.txt` 公布 `/sitemap.xml`。IndexNow 验证值保存在主 Worker 的 `INDEXNOW_KEY` Secret 中，验证文件从根路径提供。
 

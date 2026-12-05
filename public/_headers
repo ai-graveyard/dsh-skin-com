@@ -10,5 +10,9 @@
 /opengraph-image
   Content-Type: image/png
 
+/_deployment.txt
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+
 https://:worker.:account.workers.dev/*
   X-Robots-Tag: noindex

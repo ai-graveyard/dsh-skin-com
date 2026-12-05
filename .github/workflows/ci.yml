@@ -48,6 +48,20 @@ jobs:
           pnpm dlx wrangler@4.156.0 deploy --dry-run --autoconfig=false
           pnpm dlx wrangler@4.156.0 deploy --config deploy/cloudflare/redirect.wrangler.jsonc --dry-run --autoconfig=false
 
+      - name: Archive validated website
+        if: matrix.node-version == '22.19.0' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: tar -czf website.tar.gz -C out .
+
+      - name: Upload validated website
+        if: matrix.node-version == '22.19.0' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dsh-skin-website
+          path: website.tar.gz
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 3
+
       - name: Inspect the dsh-skin-com package
         env:
           npm_config_cache: ${{ runner.temp }}/npm-cache
@@ -74,3 +88,100 @@ jobs:
             dist/releases/release-manifest.json
           if-no-files-found: error
           retention-days: 14
+
+  deploy:
+    name: Deploy to Cloudflare
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: dsh-skin-production
+      cancel-in-progress: false
+    env:
+      WRANGLER_SEND_METRICS: 'false'
+
+    steps:
+      - name: Check out validated commit
+        uses: actions/checkout@v7
+
+      - name: Check whether the commit is still current
+        id: revision
+        run: |
+          current_head=$(git ls-remote origin refs/heads/main | cut -f1)
+          test -n "$current_head"
+          if [[ "$current_head" == "$GITHUB_SHA" ]]; then
+            echo 'current=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'Skipping a superseded main commit.'
+          fi
+
+      - name: Set up Node.js
+        if: steps.revision.outputs.current == 'true'
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22.19.0
+          package-manager-cache: false
+
+      - name: Enable pnpm
+        if: steps.revision.outputs.current == 'true'
+        run: corepack enable
+
+      - name: Download validated website
+        if: steps.revision.outputs.current == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: dsh-skin-website
+
+      - name: Publish Worker versions
+        if: steps.revision.outputs.current == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID" || {
+            echo '::error::Cloudflare credentials are missing.'
+            exit 1
+          }
+          mkdir -p out
+          tar -xzf website.tar.gz -C out
+          printf '%s\n' "$GITHUB_SHA" > out/_deployment.txt
+
+          upload_version() {
+            local config="$1" worker="$2" output_file
+            output_file=$(mktemp)
+            WRANGLER_OUTPUT_FILE_PATH="$output_file" pnpm dlx wrangler@4.156.0 versions upload \
+              --config "$config" --name "$worker" --message "GitHub $GITHUB_SHA" >&2 || return
+            jq -ers --arg worker "$worker" \
+              'map(select(.type == "version-upload" and .worker_name == $worker)) | last | .version_id | strings | select(length > 0)' \
+              "$output_file"
+          }
+
+          site_version=$(upload_version wrangler.jsonc dsh-skin-com)
+          redirect_config=deploy/cloudflare/redirect.wrangler.jsonc
+          redirect_version=$(upload_version "$redirect_config" dsh-skin-com-redirects)
+          pnpm dlx wrangler@4.156.0 versions deploy "$redirect_version@100" --config "$redirect_config" --yes
+          pnpm dlx wrangler@4.156.0 versions deploy "$site_version@100" --config wrangler.jsonc --yes
+
+      - name: Verify the published revision and public routes
+        if: steps.revision.outputs.current == 'true'
+        run: |
+          site=https://dshskin.com
+          for attempt in {1..12}; do
+            revision=$(curl -fsS --max-time 10 "$site/_deployment.txt" || true)
+            [[ "$revision" != "$GITHUB_SHA" ]] || break
+            sleep 5
+          done
+          [[ "$revision" == "$GITHUB_SHA" ]] || {
+            echo '::error::The public site did not report the expected commit.'
+            exit 1
+          }
+
+          curl -fsS --max-time 15 "$site/en/install" > /dev/null
+          sitemap=$(curl -fsS --max-time 15 "$site/sitemap.xml")
+          grep -Fq "$site/en/install</loc>" <<< "$sitemap"
+
+          for alias in http://dshskin.com https://www.dshskin.com; do
+            redirect=$(curl -sS --max-time 15 -o /dev/null -w '%{http_code} %{redirect_url}' "$alias/en/install")
+            [[ "$redirect" == "308 $site/en/install" ]]
+          done

@@ -75,14 +75,16 @@ The Next.js catalogue is statically exported to `out/` and discovers `plugin/ski
 
 ## Website deployment
 
-Build the site, then deploy it with an authenticated Wrangler session:
+After a push to `main`, GitHub Actions waits for both Node.js validation jobs, publishes the validated build and checks the public site. It uses the `CLOUDFLARE_ACCOUNT_ID` repository variable and the `CLOUDFLARE_API_TOKEN` repository secret. The token needs Editor access to the two DSH Skin Workers. Domain configuration is managed separately in Cloudflare.
+
+For manual deployment, build the site and use an authenticated Wrangler session:
 
 ```sh
 pnpm run build
 pnpm dlx wrangler@4.156.0 deploy --autoconfig=false
 ```
 
-The [redirect Worker](./deploy/cloudflare/redirect.wrangler.jsonc) handles HTTP and `www` requests. Deploy it with Wrangler's `--config` option when its configuration changes. Production routes use the existing DNS records. Removing the website routes for both Workers returns public traffic to the previous origin. The main Worker serves the IndexNow verification file from its `INDEXNOW_KEY` secret.
+The [redirect Worker](./deploy/cloudflare/redirect.wrangler.jsonc) handles HTTP and `www` requests. For a manual release, use Wrangler's `--config` option to deploy it. The production routes use proxied DNS records. The main Worker serves the IndexNow verification file from its `INDEXNOW_KEY` secret.
 
 Read [CONTRIBUTING.md](./CONTRIBUTING.md) before making changes. Report security issues through [SECURITY.md](./SECURITY.md); see [CHANGELOG.md](./CHANGELOG.md) for version history.
 
