@@ -2,6 +2,8 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { locales, type Locale } from "@/lib/site";
 
+type DesktopPreview = { src: string; srcSet: string };
+
 export type Skin = {
   slug: string;
   order: number;
@@ -36,7 +38,7 @@ export type Skin = {
     colors: string[];
     preview: Partial<Skin["preview"]>;
   };
-  desktopPreviews?: Partial<Record<Locale, string>>;
+  desktopPreviews?: Partial<Record<Locale, DesktopPreview>>;
   screenshots?: Array<{
     src: string;
     alt: string;
@@ -80,9 +82,16 @@ export async function getSkins(): Promise<Skin[]> {
           const filename = `${skin.slug}.webp`;
           const desktopPreviews: Skin["desktopPreviews"] = {};
           locales.forEach((locale, index) => {
-            if (previewFiles[index].has(filename)) {
-              desktopPreviews[locale] = `/desktop-previews/${locale}/${filename}`;
-            }
+            const files = previewFiles[index];
+            if (!files.has(filename)) return;
+
+            const directory = `/desktop-previews/${locale}`;
+            const src = `${directory}/${filename}`;
+            const variants = [400, 800].flatMap((width) => {
+              const variant = `${skin.slug}.${width}.webp`;
+              return files.has(variant) ? [`${directory}/${variant} ${width}w`] : [];
+            });
+            desktopPreviews[locale] = { src, srcSet: [...variants, `${src} 1280w`].join(", ") };
           });
           return { ...skin, desktopPreviews } satisfies Skin;
         } catch (error) {

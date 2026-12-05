@@ -6,28 +6,40 @@ import courierArtwork from "@/plugin/skins/whale-courier/courier.webp";
 import courierSidebar from "@/plugin/skins/whale-courier/courier-sidebar.webp";
 type SkinPreviewProps = {
   skin: Skin;
-  compact?: boolean;
+  placement?: "showcase" | "gallery" | "detail";
 };
-export function SkinPreview({ skin, compact = false }: SkinPreviewProps) {
+
+const previewSizes = {
+  showcase: "(max-width: 560px) calc(100vw - 54px), (max-width: 800px) calc(100vw - 82px), (max-width: 1100px) calc(56vw - 70px), (max-width: 1360px) calc(56vw - 102px), 658px",
+  gallery: "(max-width: 560px) calc(100vw - 96px), (max-width: 800px) calc(50vw - 90px), (max-width: 1100px) calc(50vw - 105px), (max-width: 1360px) calc(33.33vw - 109px), 345px",
+  detail: "(max-width: 560px) calc(100vw - 52px), (max-width: 1100px) calc(100vw - 98px), (max-width: 1360px) calc(100vw - 130px), 1230px",
+};
+
+export function SkinPreview({ skin, placement = "detail" }: SkinPreviewProps) {
   const { t, locale, skinName } = useSitePreferences();
+  const { colors, preview } = defaultPreviewPalette(skin);
   const screenshot = skin.desktopPreviews?.[locale];
+  const compact = placement === "gallery";
   if (screenshot) {
     return (
-      <div className="skin-preview-frame" data-nosnippet>
+      <div className="skin-preview-frame" style={{ backgroundColor: colors[0] }} data-nosnippet>
         <img
-          key={screenshot}
+          key={screenshot.src}
           className="skin-preview-screenshot"
-          src={screenshot}
+          src={screenshot.src}
+          srcSet={screenshot.srcSet}
+          sizes={previewSizes[placement]}
           alt={`${skinName(skin)} · ${t("macOS 客户端截图")}`}
           width={1280}
           height={800}
           loading={compact ? "lazy" : "eager"}
+          decoding={compact ? "async" : undefined}
+          fetchPriority={placement === "showcase" ? "high" : compact ? "low" : undefined}
         />
       </div>
     );
   }
 
-  const { colors, preview } = defaultPreviewPalette(skin);
   return (
     <div className="skin-preview-frame" data-nosnippet>
       <div

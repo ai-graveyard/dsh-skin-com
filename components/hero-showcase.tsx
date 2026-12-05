@@ -90,14 +90,14 @@ export function HeroShowcase({ skins }: { skins: Skin[] }) {
             </span>
             <span className="preview-badge">{t("外观预览")}</span>
           </div>
-          <SkinPreview skin={selected} />
+          <SkinPreview skin={selected} placement="showcase" />
           <div className="showcase-caption">
             <span>
               <span className="live-dot" />
               {t("正在预览")}
               <strong>{skinName(selected)}</strong>
             </span>
-            <Link href={localizedPath(`/skins/${selected.slug}`, locale)}>
+            <Link href={localizedPath(`/skins/${selected.slug}`, locale)} prefetch={false}>
               {t("查看并安装")}
               <span aria-hidden="true">↗</span>
             </Link>

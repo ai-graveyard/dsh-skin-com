@@ -83,13 +83,14 @@ export function SkinGallery({ skins }: { skins: Skin[] }) {
                   className="skin-card glass"
                   key={skin.slug}
                   href={localizedPath(`/skins/${skin.slug}`, locale)}
+                  prefetch={false}
                   aria-label={`${t("查看并安装")} ${skinName(skin)}`}
                 >
                   <div
                     className={`card-preview ${isDarkSkin(skin) ? "card-preview-dark" : ""}`}
                     style={{ "--card-tint": defaultPreviewPalette(skin).colors[2] } as React.CSSProperties}
                   >
-                    <SkinPreview skin={skin} compact />
+                    <SkinPreview skin={skin} placement="gallery" />
                     <span className="style-tag">
                       {skinDisplay(skin, locale).style}
                     </span>
