@@ -10,10 +10,10 @@ import { contributingUrl, localizedPath, repositoryUrl } from "@/lib/site";
 export function HomeContent({ skins }: { skins: Skin[] }) {
   const { t, locale } = useSitePreferences();
   const showcase = [
-    "frosted-tide",
-    "alpine-light",
+    "whale-courier",
+    "dunhuang-melody",
+    "sunset-boulevard",
     "night-signal",
-    "nordic-linen",
   ].flatMap((slug) => skins.filter((s) => s.slug === slug));
   return (
     <div className="shell">
