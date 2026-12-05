@@ -65,7 +65,9 @@ export function SkinDetail({ skin, related }: { skin: Skin; related: Skin[] }) {
             </div>
             <SkinPreview skin={skin} />
             <figcaption>
-              <span>{t("界面设计示意 · 实际效果以客户端为准")}</span>
+              <span>
+                {t(skin.desktopPreviews?.[locale] ? "macOS 客户端截图" : "界面设计示意 · 实际效果以客户端为准")}
+              </span>
               <span className="skin-colors">
                 {defaultPreviewPalette(skin).colors.map((c) => (
                   <i key={c} title={c} style={{ background: c }} />

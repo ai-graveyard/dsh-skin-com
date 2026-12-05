@@ -1614,7 +1614,7 @@ details[open] > summary > span:last-child {
   color: var(--text-secondary);
   font-size: 13px;
 }
-/* Scale the full desktop canvas so every preview stays 16:10 without cropping. */
+/* Keep the complete desktop window in the frame at every size. */
 .skin-preview-frame {
   --preview-canvas-width: 640px;
   container-type: inline-size;
@@ -1622,6 +1622,12 @@ details[open] > summary > span:last-child {
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: 14px;
+}
+.skin-preview-screenshot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 .skin-preview {
   width: max(100cqw, var(--preview-canvas-width));

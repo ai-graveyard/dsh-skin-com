@@ -21,6 +21,8 @@ For the picker and lifecycle, edit `plugin/client-source.js` and `plugin/picker.
 
 Create a directory under `plugin/skins/` with `skin.json`, `skin.css`, `tokens.json`, `tokens.dark.json`, `icon.svg`, `locale/en.json`, `locale/zh.json`, `preview.html` and `README.md`. Give it a unique slug and order. Set `category` in `skin.json` to `classic` or `featured` and include translated names, colours, light and dark preview metadata, verification scope and author credit. Add screenshot metadata when screenshots are available. The plugin builder and website discover these manifests automatically.
 
+For the website preview, capture a clean new session in the macOS client at 1280 × 800 with the skin's default appearance. Save the Chinese and English captures as WebP files at `public/desktop-previews/zh/<slug>.webp` and `public/desktop-previews/en/<slug>.webp`. The site uses the design preview where a localized capture is absent.
+
 For visual changes, check the native composer and keyboard focus, existing conversations, settings, narrow layouts and reduced motion. Check a switch to another theme and back to the original appearance to confirm that CSS and token overrides are disposed. Include screenshots with visual changes and record the exact tested client in [DESKTOP-QA.md](./DESKTOP-QA.md).
 
 Use the desktop client's own `dsh` command for installation checks. Compare installed runtime and metadata with the local source.

@@ -93,11 +93,6 @@ export function HomeContent({ skins }: { skins: Skin[] }) {
             </p>
           </div>
           <SkinGallery skins={skins} />
-          <p className="section-note">
-            {t(
-              "预览为基于皮肤配色与样式的设计示意。",
-            )}
-          </p>
         </section>
         <section
           className="page-section install-section"

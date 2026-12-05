@@ -119,7 +119,9 @@ export function HeroShowcase({ skins }: { skins: Skin[] }) {
           </button>
         ))}
       </div>
-      <p className="showcase-note">{t("配色示意，实际效果以客户端为准")}</p>
+      <p className="showcase-note">
+        {t(selected.desktopPreviews?.[locale] ? "macOS 客户端截图" : "配色示意，实际效果以客户端为准")}
+      </p>
     </div>
   );
 }

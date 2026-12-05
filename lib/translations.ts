@@ -32,8 +32,6 @@ export const english: Record<string, string> = {
   "先看看哪一款适合你。": "Find a style that feels like you.",
   "进入详情，即可查看预览和安装步骤。":
     "Open a skin for its preview and installation guide.",
-  "预览为基于皮肤配色与样式的设计示意。":
-    "Previews illustrate each skin’s colors and styling.",
   "MAKE IT YOURS / 安装指南": "MAKE IT YOURS / INSTALLATION",
   "安装一次，": "Install once.",
   "随时换个样子。": "Switch styles anytime.",
@@ -67,6 +65,7 @@ export const english: Record<string, string> = {
   "安装皮肤大全": "Install Skin Collection",
   "查看皮肤源码 ↗": "View source ↗",
   外观预览: "Style preview",
+  "macOS 客户端截图": "Screenshot from the macOS client",
   "界面设计示意 · 实际效果以客户端为准":
     "Design preview · Actual appearance may vary in the client",
   "单主题历史验收": "Earlier single-theme testing",

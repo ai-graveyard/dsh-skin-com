@@ -9,7 +9,24 @@ type SkinPreviewProps = {
   compact?: boolean;
 };
 export function SkinPreview({ skin, compact = false }: SkinPreviewProps) {
-  const { t } = useSitePreferences();
+  const { t, locale, skinName } = useSitePreferences();
+  const screenshot = skin.desktopPreviews?.[locale];
+  if (screenshot) {
+    return (
+      <div className="skin-preview-frame" data-nosnippet>
+        <img
+          key={screenshot}
+          className="skin-preview-screenshot"
+          src={screenshot}
+          alt={`${skinName(skin)} · ${t("macOS 客户端截图")}`}
+          width={1280}
+          height={800}
+          loading={compact ? "lazy" : "eager"}
+        />
+      </div>
+    );
+  }
+
   const { colors, preview } = defaultPreviewPalette(skin);
   return (
     <div className="skin-preview-frame" data-nosnippet>

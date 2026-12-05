@@ -1,5 +1,6 @@
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+import { locales, type Locale } from "@/lib/site";
 
 export type Skin = {
   slug: string;
@@ -35,6 +36,7 @@ export type Skin = {
     colors: string[];
     preview: Partial<Skin["preview"]>;
   };
+  desktopPreviews?: Partial<Record<Locale, string>>;
   screenshots?: Array<{
     src: string;
     alt: string;
@@ -47,12 +49,26 @@ export type Skin = {
 };
 
 const skinsDirectory = path.join(process.cwd(), "plugin", "skins");
+const desktopPreviewsDirectory = path.join(process.cwd(), "public", "desktop-previews");
 let cachedSkins: Skin[] | null = null;
 
 export async function getSkins(): Promise<Skin[]> {
   if (cachedSkins) return cachedSkins;
 
-  const entries = await readdir(skinsDirectory, { withFileTypes: true });
+  const [entries, ...previewFiles] = await Promise.all([
+    readdir(skinsDirectory, { withFileTypes: true }),
+    ...locales.map(async (locale) => {
+      try {
+        const files = await readdir(path.join(desktopPreviewsDirectory, locale), {
+          withFileTypes: true,
+        });
+        return new Set(files.filter((file) => file.isFile()).map((file) => file.name));
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
+        return new Set<string>();
+      }
+    }),
+  ] as const);
   const skins = await Promise.all(
     entries
       .filter((entry) => entry.isDirectory())
@@ -60,7 +76,15 @@ export async function getSkins(): Promise<Skin[]> {
         const file = path.join(skinsDirectory, entry.name, "skin.json");
 
         try {
-          return JSON.parse(await readFile(file, "utf8")) as Skin;
+          const skin = JSON.parse(await readFile(file, "utf8")) as Skin;
+          const filename = `${skin.slug}.webp`;
+          const desktopPreviews: Skin["desktopPreviews"] = {};
+          locales.forEach((locale, index) => {
+            if (previewFiles[index].has(filename)) {
+              desktopPreviews[locale] = `/desktop-previews/${locale}/${filename}`;
+            }
+          });
+          return { ...skin, desktopPreviews } satisfies Skin;
         } catch (error) {
           if ((error as NodeJS.ErrnoException).code === "ENOENT") {
             console.warn(`[skins] Missing skin manifest: ${file}. Skipping "${entry.name}".`);
@@ -73,7 +97,7 @@ export async function getSkins(): Promise<Skin[]> {
   );
 
   cachedSkins = skins
-    .filter((skin): skin is Skin => skin !== null)
+    .filter((skin) => skin !== null)
     .sort((a, b) => {
       const featured = Number(Boolean(b.featured)) - Number(Boolean(a.featured));
       if (featured !== 0) return featured;
