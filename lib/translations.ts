@@ -98,8 +98,8 @@ export const english: Record<string, string> = {
     "These commands use the default /Applications path. Adjust it if your app is installed elsewhere.",
   "先在客户端菜单「管理 dsh 命令…」中配置 dsh 命令。Windows 请使用 PowerShell。":
     "Set up the dsh command using the client’s Manage dsh command… menu first. On Windows, use PowerShell.",
-  "打开终端，运行以下命令。一个插件包含全部主题。":
-    "Open a terminal and run this command. One plugin includes every theme.",
+  "在终端运行命令，从 GitHub 安装全部 20 款主题。":
+    "Run the command in your terminal to install all 20 themes from GitHub.",
   使用安装包: "Install from an archive",
   下载安装包: "Download the archive",
   "在安装包所在的目录打开终端，运行以下命令。":

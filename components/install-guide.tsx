@@ -45,7 +45,7 @@ export function InstallGuide({
   function installCommands(id: keyof typeof platforms) {
     return (
       <>
-        <CopyCommand command={`${commandPrefix(id)} add ${plugin.name}`} />
+        <CopyCommand command={`${commandPrefix(id)} add ${downloadUrl}`} />
         <details className="install-troubleshooting">
           <summary>{t("使用安装包")}</summary>
           <div>
@@ -100,7 +100,7 @@ export function InstallGuide({
         <li>
           <div className="step-copy">
             <h3>{t("安装皮肤大全")}</h3>
-            <p>{t("打开终端，运行以下命令。一个插件包含全部主题。")}</p>
+            <p>{t("在终端运行命令，从 GitHub 安装全部 20 款主题。")}</p>
           </div>
           <div>
             {showAllPlatforms

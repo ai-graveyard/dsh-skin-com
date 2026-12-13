@@ -42,10 +42,10 @@ DeepSeek Harness Desktop 的主题插件。内置 10 套经典风格和 10 套�
 
 ## 安装
 
-首次打开 DeepSeek Harness 后完全退出。在客户端菜单「管理 dsh 命令…」中配置 `dsh` 命令。npm 上已有正式版本时，可运行：
+首次启动 DeepSeek Harness 桌面端后，在客户端菜单「管理 dsh 命令…」中配置 `dsh` 命令，然后完全退出客户端。运行以下命令从 GitHub 安装 v0.2.0。Linux Web 用户请先停止服务，把命令中的 `--profile desktop` 换成 `--profile web`。
 
 ```sh
-dsh plugin --profile desktop add dsh-skin-com
+dsh plugin --profile desktop add https://github.com/ai-graveyard/dsh-skin-com/releases/download/v0.2.0/dsh-skin-com-0.2.0.tgz
 ```
 
 离线安装可从 [GitHub Releases](https://github.com/ai-graveyard/dsh-skin-com/releases) 下载已发布的安装包，也可按[发布指南](./RELEASING.md)在本地打包。以下以 0.2.0 为例，请在安装包所在目录使用实际文件名运行命令。

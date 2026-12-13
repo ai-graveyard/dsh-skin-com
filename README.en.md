@@ -31,10 +31,10 @@ All 20 themes follow the Light, Dark, or System appearance setting in Harness.
 
 ## Install in the desktop client
 
-Open DeepSeek Harness once, then quit it completely. Set up `dsh` using Manage dsh command in the application menu. Once the package is available on npm, install it with:
+Open DeepSeek Harness Desktop, set up `dsh` using Manage dsh command in the application menu, then quit the app completely. Run the following command to install v0.2.0 from GitHub. For the Linux Web UI, stop the server first and replace `--profile desktop` with `--profile web`.
 
 ```sh
-dsh plugin --profile desktop add dsh-skin-com
+dsh plugin --profile desktop add https://github.com/ai-graveyard/dsh-skin-com/releases/download/v0.2.0/dsh-skin-com-0.2.0.tgz
 ```
 
 For offline installation, download a published archive from [GitHub Releases](https://github.com/ai-graveyard/dsh-skin-com/releases) or build one with the [release guide](./RELEASING.md). Run the command from the archive folder using your actual filename. This example uses 0.2.0.
