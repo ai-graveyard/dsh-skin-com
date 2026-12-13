@@ -24,8 +24,8 @@ export const english: Record<string, string> = {
   [installDescription]:
     "Install Skin Collection (dsh-skin-com) to switch themes in DeepSeek Harness Desktop. Find installation commands for macOS, Windows and Linux, plus steps to restore the original appearance and uninstall the plugin.",
   "安装步骤": "Installation steps",
-  "皮肤大全 v0.1.0 已在 macOS 的 DeepSeek Harness Desktop 0.2.2-rc.5 上验证安装与主题切换。Windows 和 Linux 的实机结果尚未记录。":
-    "Installation and theme switching were verified for Skin Collection v0.1.0 on DeepSeek Harness Desktop 0.2.2-rc.5 for macOS. Desktop verification for Windows and Linux has not been recorded.",
+  "已在 macOS 桌面端和 Ubuntu 的 Harness Web 界面验证全部 20 款皮肤，版本均为 0.2.2-rc.5。Windows 尚未实测。":
+    "All 20 skins were tested on Harness Desktop for macOS and the Harness Web UI on Ubuntu, both on version 0.2.2-rc.5. Windows has not been tested.",
   "THE COLLECTION / 皮肤集": "THE COLLECTION",
   "一样的工具。": "Same tools.",
   "不一样的心情。": "A different feeling.",
@@ -90,8 +90,10 @@ export const english: Record<string, string> = {
     "Style preview. Actual appearance may vary.",
   安装系统: "Installation platform",
   开始前: "Before you start",
-  "首次打开 DeepSeek Harness 桌面客户端后，请完全退出。":
-    " Open DeepSeek Harness Desktop once, then quit it completely. ",
+  "桌面端请先启动一次再完全退出。使用 Web 界面时请先停止 Harness 服务。":
+    " Open Harness Desktop once and quit it completely. For the Web UI, stop the Harness server first. ",
+  "请在运行 Harness 的 Linux 主机上安装，使用同一账号执行 dsh web 启动服务。":
+    "Install on the Linux host running Harness. Start the server with dsh web under the same user account.",
   "以下命令使用默认 /Applications 安装路径；自定义路径请相应替换。":
     "These commands use the default /Applications path. Adjust it if your app is installed elsewhere.",
   "先在客户端菜单「管理 dsh 命令…」中配置 dsh 命令。Windows 请使用 PowerShell。":

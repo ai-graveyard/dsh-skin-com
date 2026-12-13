@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 80" fill="none">
+  <defs>
+    <linearGradient id="glacier" x2=".05" y2="1">
+      <stop stop-color="#568bd4"/>
+      <stop offset="1" stop-color="#b9ddf8"/>
+    </linearGradient>
+    <linearGradient id="shade" x2=".1" y2="1">
+      <stop stop-color="#2057a5"/>
+      <stop offset="1" stop-color="#528ac9" stop-opacity=".15"/>
+    </linearGradient>
+    <radialGradient id="dawn">
+      <stop stop-color="#ffcb7c" stop-opacity=".67"/>
+      <stop offset="1" stop-color="#ffdc90" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lake">
+      <stop stop-color="#418dd5" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#418dd5"/>
+      <stop offset="1" stop-color="#418dd5" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- The sun drops below the ridge before the next dawn. -->
+  <g>
+    <animateMotion path="M71 53Q130 -20 185 53" dur="8s" begin="-2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.13;.87;1" dur="8s" begin="-2s" repeatCount="indefinite"/>
+    <circle r="17" fill="url(#dawn)"/>
+    <circle r="7.4" fill="#ffbe63">
+      <animate attributeName="fill" values="#f49365;#ffcc6f;#f49365" dur="8s" begin="-2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <g fill="#8fb9e1" opacity=".55">
+    <path d="M33 35Q38 33 44 33Q55 26 62 33L79 35Z"/>
+    <path d="M165 21Q172 19 182 19Q191 14 197 20L208 21Z"/>
+    <animateTransform attributeName="transform" type="translate" values="-14 0;17 0;-14 0" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/>
+  </g>
+
+  <path fill="#c4dcf6" d="M34 58L77 35L102 51L130 29L142 36L164 23L200 53L210 58Z"/>
+  <path fill="#92badd" d="M130 29L124 46L105 53ZM164 23L159 39L136 44Z"/>
+  <path fill="#f1f9ff" d="M153 30L164 23L177 34L165 29L161 33L162 29Z"/>
+  <path fill="url(#glacier)" d="M22 58L64 45L73 46L102 18L142 51L156 43L163 46L181 31L207 50L236 58Z"/>
+  <path fill="url(#shade)" d="M102 18L92 43L99 39L86 58H33L73 46ZM181 31L176 47L183 45L165 58H132L156 43L163 46Z"/>
+  <path fill="#f6fcff" d="M84 36L102 18L126 38L107 29L109 34L101 28L92 39L94 31ZM168 42L181 31L197 43L182 37L179 42L179 37Z"/>
+  <path fill="#e3f2ff" d="M52 58L88 50L99 45L94 49L112 47L142 58ZM147 58L184 49L205 58Z" opacity=".8"/>
+  <path stroke="url(#lake)" d="M12 58.5H244"/>
+  <g stroke="#609fdb" stroke-linecap="round" opacity=".48">
+    <path d="M62 63H104M111 63H138M156 63H191M95 71H115M137 71H151">
+      <animateTransform attributeName="transform" type="translate" values="-6 0;7 0;-6 0" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/>
+    </path>
+    <path d="M82 67H94M108 67H171M118 74H136">
+      <animateTransform attributeName="transform" type="translate" values="5 0;-6 0;5 0" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/>
+    </path>
+  </g>
+</svg>

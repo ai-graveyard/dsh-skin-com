@@ -1,5 +1,6 @@
 /* Night Signal · 夜航信号. Light and dark modes scoped to the active skin. */
 body[data-dsh-skin="night-signal"] {
+  --skin-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 8h3l2-5 4 10 2-5h3' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --skin-bg: #F0F4F0; --skin-ink: #162923; --skin-accent: #006B48;
   --skin-surface: #FAFDF8; --skin-layer: #E3EEE6; --skin-line: #7F9E90;
   --skin-muted: #466456; --skin-action: #006B48; --skin-on-action: #FFFFFF;

@@ -339,3 +339,57 @@
 .dsh-skin-picker-grid > [data-theme="jiangnan-rain"] .dsh-skin-thumbnail {
   background-image: repeating-linear-gradient(112deg, #5E9E9818 0 1px, transparent 1px 10px), radial-gradient(circle at 86% 18%, #D97F8C26, transparent 52%);
 }
+
+.dsh-skin-motion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-block: 2px 14px;
+  border-bottom: 1px solid var(--picker-line);
+}
+.dsh-skin-motion small {
+  display: block;
+  margin-top: 4px;
+  color: var(--picker-muted);
+  font-size: .75rem;
+  line-height: 1.5;
+}
+.dsh-skin-motion > div:first-child {
+  flex: 1 1 240px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dsh-skin-motion .dsh-skin-reduced { display: none; }
+}
+.dsh-skin-motion [role="group"] {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--dsw-alias-bg-layer-2, ButtonFace);
+}
+.dsh-skin-motion button {
+  appearance: none;
+  cursor: pointer;
+  min-height: 30px;
+  padding: 4px 12px;
+  line-height: 1.3;
+  font-family: inherit;
+  font-size: .8125rem;
+  background: transparent;
+  color: var(--picker-ink);
+  border: 1px solid transparent;
+  border-radius: 7px;
+}
+.dsh-skin-motion button:hover { color: var(--picker-active); }
+.dsh-skin-motion button[aria-pressed="true"] {
+  background: var(--picker-surface);
+  border-color: var(--picker-line);
+  color: var(--picker-ink);
+  box-shadow: 0 1px 3px #0001;
+  font-weight: 600;
+}
+.dsh-skin-motion button:focus-visible {
+  outline: 2px solid var(--picker-active);
+  outline-offset: 1px;
+}

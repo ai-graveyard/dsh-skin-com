@@ -44,6 +44,16 @@ for (const directory of directories) {
   const css = await read('skin.css')
   const preview = await read('preview.html')
   const listing = JSON.parse(await read('skin.json'))
+  if (listing.motion) {
+    const svg = await read('motion.svg')
+    const size = listing.artwork ? '432 224' : '256 80'
+    assert.ok(svg.includes(`viewBox="0 0 ${size}"`), `${directoryName}: incorrect motion bounds`)
+    assert.match(svg, /<animate(?:Transform|Motion)?\b/)
+    assert.doesNotMatch(svg, /<(?:script|foreignObject|image)\b|(?:href|src)\s*=\s*["'](?!#)|url\(\s*["']?https?:|\bon\w+=/i)
+    assert.match(preview, /href="\.\.\/\.\.\/motion\.css"/)
+    assert.ok(preview.includes('background-image: url("./motion.svg")'))
+    for (const selector of ['_composerHero', '_headline', '_titleGroup']) assert.ok(preview.includes(selector))
+  }
 
   assert.equal(listing.slug, directoryName, `${directoryName}: slug must match its directory`)
   assert.match(listing.slug, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, `${directoryName}: slug must be kebab-case`)

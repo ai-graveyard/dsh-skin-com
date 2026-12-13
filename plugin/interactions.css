@@ -1,0 +1,37 @@
+/* The existing animation slot is only present during an active reply.
+   Keep the client's timing, live region and static fallback intact. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  @supports (mask-mode: alpha) and (mask-image: url("")) {
+    body[data-dsh-skin] [data-chat-running]:not([data-holding], [aria-hidden="true"])
+      [class*="_runningIcon"] > [class*="_runningWhaleAnimated"] {
+      mask: var(--skin-mark) center / contain no-repeat;
+      background: var(--skin-focus);
+      animation: dsh-breathe 2s ease-in-out infinite;
+    }
+    body:is([data-dsh-skin="taiji-ink"], [data-dsh-skin="starlight-conductor"], [data-dsh-skin="swiss-grid"])
+      [data-chat-running]:not([data-holding], [aria-hidden="true"])
+      [class*="_runningIcon"] > [class*="_runningWhaleAnimated"] {
+      animation: dsh-compass 4s linear infinite;
+    }
+  }
+
+  /* Animate existing seals only. Focus moving through the toolbar doesn't count. */
+  body[data-dsh-skin] [class*="_composerStack"]
+    :is([class$="_card"], [class*="_card "]):has(:is(textarea, [contenteditable="true"]):focus)::after {
+    animation: dsh-stamp 560ms ease-out;
+  }
+}
+
+@keyframes dsh-breathe {
+  0%, 100% { scale: .83; opacity: .7; }
+  50% { scale: 1; opacity: 1; }
+}
+@keyframes dsh-compass {
+  from { transform: scale(.82) rotate(0deg); }
+  to { transform: scale(.82) rotate(360deg); }
+}
+@keyframes dsh-stamp {
+  0%, 100% { transform: rotate(0) scale(1); }
+  32% { transform: rotate(-13deg) scale(1.2); }
+  66% { transform: rotate(5deg) scale(.96); }
+}

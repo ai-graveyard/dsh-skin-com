@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 224" fill="none">
+  <defs>
+    <linearGradient id="amber" x1="0" y1="1" x2=".8" y2=".1">
+      <stop stop-color="#cb6523"/>
+      <stop offset=".54" stop-color="#ffae41"/>
+      <stop offset="1" stop-color="#ffe68a"/>
+    </linearGradient>
+    <linearGradient id="milk" x1="0" y1="1" x2=".3" y2=".1">
+      <stop stop-color="#fff4cb" stop-opacity="0"/>
+      <stop offset=".38" stop-color="#fff3d8"/>
+      <stop offset="1" stop-color="#fffdf6" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="shine">
+      <stop stop-color="#fffdf2"/>
+      <stop offset=".43" stop-color="#ffdf6e" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#ffba41" stop-opacity="0"/>
+    </radialGradient>
+    <g id="wing">
+      <path fill="url(#amber)" stroke="#b66f25" stroke-width=".7" d="M0 2C1-4 7-10 12-10Q16-5 8 0C13 2 9 8 6 8Q3 8 0 2Z"/>
+      <path stroke="#fff2ae" stroke-width=".7" d="M1 1Q9-2 10-7M1 2Q7 1 7 6"/>
+      <circle cx="10.5" cy="-5" r="1" fill="#fff7d2"/>
+    </g>
+    <path id="heart" fill="#f29065" d="M0 6C-14-3-4-10 0-4C4-10 13-3 0 6Z"/>
+    <g id="gleam">
+      <circle r="12" fill="url(#shine)"/>
+      <path fill="#fffbe1" d="M0-8Q0 0 6 0Q0 0 0 8Q0 0-6 0Q0 0 0-8"/>
+    </g>
+  </defs>
+
+  <!-- A little amber visitor loops back to the outstretched paw. -->
+  <g>
+    <animateMotion dur="8s" repeatCount="indefinite"
+      path="M291 132C292 128 318 77 345 85S338 117 329 101S303 54 327 44S372 65 349 91S309 145 296 139Q289 136 291 132Z"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" values="30;-23;22;-38;30" dur="8s" repeatCount="indefinite"/>
+      <path stroke="#75431d" stroke-width=".9" stroke-linecap="round" d="M0 5V0Q0-6-3-7M0 0Q0-6 3-7"/>
+      <g>
+        <animateTransform attributeName="transform" type="scale" values="1 1;.23 1;1 1" dur="0.5s" repeatCount="indefinite" calcMode="spline" keySplines=".43 0 .7 1;.3 0 .57 1"/>
+        <use href="#wing"/>
+        <use href="#wing" transform="scale(-1 1)"/>
+      </g>
+    </g>
+  </g>
+  <g stroke="#dc8139" stroke-width="2" stroke-linecap="round" transform="translate(282 126)">
+    <path d="M0 0L2-6M6 3L11-2M9 9L15 8"/>
+    <animate attributeName="opacity" values="1;0;0;1" keyTimes="0;.08;.975;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <g transform="translate(290 164)">
+    <use href="#gleam">
+      <animate attributeName="opacity" values=".08;1;.08;.35;.08" dur="4s" repeatCount="indefinite"/>
+    </use>
+    <use href="#gleam" transform="translate(9 9) scale(.72)">
+      <animate attributeName="opacity" values="0;.12;1;0" dur="4s" repeatCount="indefinite"/>
+    </use>
+  </g>
+
+  <!-- Latte steam turns into hearts along the left edge of the desk. -->
+  <path fill="url(#milk)" d="M157 153C167 134 135 132 151 115S139 95 141 78C144 96 168 99 156 116S178 135 157 153Z">
+    <animate attributeName="d" dur="4s" repeatCount="indefinite"
+      values="M157 153C167 134 135 132 151 115S139 95 141 78C144 96 168 99 156 116S178 135 157 153Z;
+              M157 153C151 138 166 131 151 121S148 96 136 83C162 93 142 98 161 117S158 136 157 153Z;
+              M157 153C167 134 135 132 151 115S139 95 141 78C144 96 168 99 156 116S178 135 157 153Z"
+      calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/>
+  </path>
+  <g>
+    <use href="#heart" transform="rotate(-18)"/>
+    <animateMotion path="M132 133Q95 127 108 86T117 33" dur="8s" begin="-3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;.96;.87;0" dur="8s" begin="-3s" repeatCount="indefinite"/>
+  </g>
+  <g>
+    <use href="#heart" transform="rotate(13) scale(.65)"/>
+    <animateMotion path="M139 141Q86 137 88 105T101 45" dur="8s" begin="-5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;.87;1;0" dur="8s" begin="-5s" repeatCount="indefinite"/>
+  </g>
+  <g fill="#edaa38">
+    <circle cx="94" cy="80" r="1.4"/><circle cx="320" cy="145" r="1.8"/>
+    <circle cx="185" cy="44" r="1.6"/><circle cx="340" cy="81" r=".95"/>
+    <animateTransform attributeName="transform" type="translate" values="0 14;9 0;5 -18" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0" dur="4s" repeatCount="indefinite"/>
+  </g>
+</svg>

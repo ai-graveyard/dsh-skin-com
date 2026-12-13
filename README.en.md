@@ -37,10 +37,10 @@ Open DeepSeek Harness once, then quit it completely. Set up `dsh` using Manage d
 dsh plugin --profile desktop add dsh-skin-com
 ```
 
-For offline installation, use `dsh-skin-com-0.1.0.tgz` from [GitHub Releases](https://github.com/ai-graveyard/dsh-skin-com/releases) or a local archive built with the [release guide](./RELEASING.md). Run this command from the folder containing the archive:
+For offline installation, download a published archive from [GitHub Releases](https://github.com/ai-graveyard/dsh-skin-com/releases) or build one with the [release guide](./RELEASING.md). Run the command from the archive folder using your actual filename. This example uses 0.2.0.
 
 ```sh
-dsh plugin --profile desktop add ./dsh-skin-com-0.1.0.tgz
+dsh plugin --profile desktop add ./dsh-skin-com-0.2.0.tgz
 ```
 
 On macOS, the bundled command is `/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh`.

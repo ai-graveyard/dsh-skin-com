@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 80" fill="none">
+  <!-- Six by two modules. Registration crosses stay in place as the blocks shift. -->
+  <g stroke="#888" stroke-width=".85">
+    <path d="M15 8h6m-3-3v6M15 72h6m-3-3v6M235 8h6m-3-3v6M235 72h6m-3-3v6"/>
+    <path opacity=".3" d="M32 8H224M32 40H224M32 72H224M32 8V72M64 8V72M96 8V72M128 8V72M160 8V72M192 8V72M224 8V72"/>
+  </g>
+  <rect x="34" y="10" width="60" height="28" fill="#262626" stroke="#727272" stroke-width=".75">
+    <animate attributeName="width" values="60;92;92;60;60;28;28;60;60"
+      keyTimes="0;.14;.25;.39;.5;.64;.75;.89;1" dur="8s" repeatCount="indefinite"
+      calcMode="spline" keySplines=".65 0 .25 1;0 0 1 1;.65 0 .25 1;0 0 1 1;.65 0 .25 1;0 0 1 1;.65 0 .25 1;0 0 1 1"/>
+  </rect>
+  <path d="M34 70H62V42Z" fill="#777"/>
+  <rect x="66" y="42" width="28" height="28" fill="#b5b5b5">
+    <animate attributeName="width" values="28;60;60;28;28;0;0;28;28"
+      keyTimes="0;.14;.25;.39;.5;.64;.75;.89;1" dur="8s" repeatCount="indefinite"
+      calcMode="spline" keySplines=".65 0 .25 1;0 0 1 1;.65 0 .25 1;0 0 1 1;.65 0 .25 1;0 0 1 1;.65 0 .25 1;0 0 1 1"/>
+  </rect>
+  <g transform="translate(256 80) rotate(180)">
+    <rect x="34" y="10" width="60" height="28" fill="#262626" stroke="#727272" stroke-width=".75">
+      <animate attributeName="width" values="60;28;28;60;60;92;92;60;60"
+        keyTimes="0;.14;.25;.39;.5;.64;.75;.89;1" dur="8s" repeatCount="indefinite"
+        calcMode="spline" keySplines=".65 0 .25 1;0 0 1 1;.65 0 .25 1;0 0 1 1;.65 0 .25 1;0 0 1 1;.65 0 .25 1;0 0 1 1"/>
+    </rect>
+    <path d="M34 70H62V42Z" fill="#777"/>
+    <rect x="66" y="42" width="28" height="28" fill="#b5b5b5">
+      <animate attributeName="width" values="28;0;0;28;28;60;60;28;28"
+        keyTimes="0;.14;.25;.39;.5;.64;.75;.89;1" dur="8s" repeatCount="indefinite"
+        calcMode="spline" keySplines=".65 0 .25 1;0 0 1 1;.65 0 .25 1;0 0 1 1;.65 0 .25 1;0 0 1 1;.65 0 .25 1;0 0 1 1"/>
+    </rect>
+  </g>
+  <circle cx="128" cy="40" r="30" fill="#ee261c">
+    <animate attributeName="cx" values="128;160;160;128;128;96;96;128;128"
+      keyTimes="0;.14;.25;.39;.5;.64;.75;.89;1" dur="8s" repeatCount="indefinite"
+      calcMode="spline" keySplines=".65 0 .25 1;0 0 1 1;.65 0 .25 1;0 0 1 1;.65 0 .25 1;0 0 1 1;.65 0 .25 1;0 0 1 1"/>
+  </circle>
+</svg>

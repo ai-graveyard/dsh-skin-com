@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 224" fill="none">
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#f76a98" stop-opacity=".58"/>
+      <stop offset=".65" stop-color="#9159bb" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#5e36aa" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="road">
+      <stop stop-color="#d541c8" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#f35d99"/>
+      <stop offset=".8" stop-color="#ff9e6e"/>
+      <stop offset="1" stop-color="#ff637e" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="streak">
+      <stop stop-color="#ff66b1" stop-opacity="0"/>
+      <stop offset=".58" stop-color="#ff66b1"/>
+      <stop offset="1" stop-color="#ffedab"/>
+    </linearGradient>
+    <radialGradient id="bulb">
+      <stop stop-color="#ffefb1"/>
+      <stop offset=".38" stop-color="#ffa460" stop-opacity=".68"/>
+      <stop offset="1" stop-color="#f34477" stop-opacity="0"/>
+    </radialGradient>
+    <path id="gull" stroke="#eb8198" stroke-linecap="round" stroke-width="1.35">
+      <animate attributeName="d" dur="2s" repeatCount="indefinite" calcMode="spline"
+        keySplines=".4 0 .6 1;.4 0 .6 1"
+        values="M-10 -4Q-4 -5 0 1Q3 -6 10 -7;M-10 2Q-4 -1 0 0Q4 -3 10 1;M-10 -4Q-4 -5 0 1Q3 -6 10 -7"/>
+    </path>
+    <path id="gleam" fill="#fff8d0" d="M0-9Q.5-.5 9 0Q.5.5 0 9Q-.5.5-9 0Q-.5-.5 0-9"/>
+  </defs>
+
+  <!-- Art Deco hotels, warm windows and a low horizon either side of the palms. -->
+  <g fill="url(#dusk)">
+    <path d="M28 167V144H46V129H57V113H71V124H78V135H90V107H95V98H109V107H114V141H123V124H141V159H125L119 167Z"/>
+    <path d="M300 143V123H316V135H323V105H327V96H335V105H339V122H345V117H356V133H364V126H377V143H396V163H311L309 146Z"/>
+  </g>
+  <path stroke="#ff8b94" stroke-width=".85" opacity=".8" d="M50 131H61V114H71M90 123V107H95V98H109M102 98V89M324 129V105H327V96H335M331 96V86M365 142V126H377"/>
+  <g stroke="#ffa57a" stroke-width="1.5" stroke-dasharray="3 3">
+    <path d="M94 112h18m-18 8h18m-18 8h18M60 124h10m-10 4h10M346 122h9m-9 8h9M366 136h11">
+      <animate attributeName="opacity" values=".8;.3;.65;.45;.8" dur="8s" repeatCount="indefinite"/>
+    </path>
+    <path d="M94 116h18m-18 8h18M60 119h10M326 110h12m-12 5h12m-12 10h12M366 131h11">
+      <animate attributeName="opacity" values=".18;.65;.32;.8;.18" dur="8s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <path stroke="url(#road)" opacity=".65" d="M12 157H135M20 162H124M307 157H420M309 162H414M316 174H401M26 174H120"/>
+  <g>
+    <path fill="url(#streak)" d="M0 0L65 -1L68 0L65 1Z"/>
+    <animateTransform attributeName="transform" type="translate" from="-50 162" to="66 162" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;.85;1;0;0" keyTimes="0;.4;.64;.86;1" dur="4s" repeatCount="indefinite"/>
+  </g>
+  <g transform="translate(432 0) scale(-1 1)">
+    <path fill="url(#streak)" d="M0 0L60 -1L64 0L60 1Z">
+      <animateTransform attributeName="transform" type="translate" from="-38 174" to="65 174" dur="4s" begin="-2.5s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.4;.86;1" dur="4s" begin="-2.5s" repeatCount="indefinite"/>
+    </path>
+  </g>
+
+  <!-- Gulls coast up over the sunset. -->
+  <g>
+    <use href="#gull"/>
+    <use href="#gull" transform="translate(-23 8) scale(.62) rotate(-10)"/>
+    <animateMotion path="M63 79Q136 0 251 29T393 53" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;.9;.9;0" keyTimes="0;.15;.77;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <g>
+    <ellipse cx="138" cy="184" rx="24" ry="10" fill="url(#bulb)"/>
+    <ellipse cx="183" cy="188" rx="33" ry="13" fill="url(#bulb)"/>
+    <path d="M130 183L145 185M171 188L194 189" stroke="#fff9c4" stroke-width="2"/>
+    <animate attributeName="opacity" values=".1;.16;.88;.72;.82;.16;.1" keyTimes="0;.26;.32;.39;.62;.7;1" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <g transform="translate(177 154)">
+    <use href="#gleam">
+      <animateTransform attributeName="transform" type="scale" values="0;.95;0;0" keyTimes="0;.12;.25;1" dur="8s" repeatCount="indefinite"/>
+    </use>
+  </g>
+  <g transform="translate(248 99)">
+    <use href="#gleam">
+      <animateTransform attributeName="transform" type="scale" values="0;0;.65;0;0" keyTimes="0;.66;.73;.8;1" dur="8s" repeatCount="indefinite"/>
+    </use>
+  </g>
+</svg>

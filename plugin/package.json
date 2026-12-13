@@ -1,6 +1,6 @@
 {
   "name": "dsh-skin-com",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
@@ -27,6 +27,11 @@
     "discover-skins.mjs",
     "skins/*/skin.json",
     "skins/*/skin.css",
+    "motion.css",
+    "interactions.css",
+    "companions.css",
+    "rich.css",
+    "skins/*/motion.svg",
     "skins/*/tokens.json",
     "skins/*/tokens.dark.json",
     "skins/*/icon.svg",

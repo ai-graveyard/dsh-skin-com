@@ -38,6 +38,7 @@
   },
   "official": true,
   "featured": false,
+  "motion": true,
   "designPattern": "liquid-glass",
   "dark": {
     "colors": [

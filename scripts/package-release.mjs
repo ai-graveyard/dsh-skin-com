@@ -31,7 +31,7 @@ const [packed] = records
 assert.equal(packed.name, 'dsh-skin-com')
 
 const packedFiles = new Set(packed.files.map((file) => file.path))
-const expectedFiles = ['package.json', 'index.js', 'client.js', 'picker.css', 'surfaces.css', 'cordis.patch.yml', 'icon.svg', 'locale/zh.json', 'locale/en.json']
+const expectedFiles = ['package.json', 'index.js', 'client.js', 'picker.css', 'surfaces.css', 'motion.css', 'interactions.css', 'companions.css', 'rich.css', 'cordis.patch.yml', 'icon.svg', 'locale/zh.json', 'locale/en.json']
 for (const directory of await getSkinDirectories()) {
   const slug = basename(directory)
   const listing = JSON.parse(await readFile(join(directory, 'skin.json'), 'utf8'))
@@ -39,6 +39,7 @@ for (const directory of await getSkinDirectories()) {
     expectedFiles.push(`skins/${slug}/${file}`)
   }
   if (listing.dark) expectedFiles.push(`skins/${slug}/tokens.dark.json`)
+  if (listing.motion) expectedFiles.push(`skins/${slug}/motion.svg`)
   for (const artwork of [listing.artwork, listing.sidebarArtwork].filter(Boolean)) {
     expectedFiles.push(`skins/${slug}/${artwork}`)
   }

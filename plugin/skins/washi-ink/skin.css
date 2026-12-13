@@ -1,5 +1,6 @@
 /* Washi Ink · 和纸墨. Light and dark modes scoped to the active skin. */
 body[data-dsh-skin="washi-ink"] {
+  --skin-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M13 5C9-1 1 2 2 9S13 16 14 8 M5 11Q2 4 9 4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --paper: #f6f2e6;
   --paper-deep: #efe9d8;
   --ink: #2f3b38;

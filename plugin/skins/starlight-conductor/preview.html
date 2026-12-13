@@ -5,14 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>星穹列车长 · Starlight Conductor — DSH Skin #15</title>
 <link rel="stylesheet" href="./skin.css">
+<link rel="stylesheet" href="../../motion.css">
+
 <style>
+  @media (prefers-reduced-motion: no-preference) {
+    body[data-dsh-skin] .demo_composerHero .demo_headline:has(> .demo_titleGroup)::after { background-image: url("./motion.svg"); }
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { min-height: 100vh; display: grid; grid-template-columns: 240px 1fr; background: #0A0E22; color: #EEF2FF; }
+  /* In Desktop these values come from tokens.dark.json. */
+  body[data-ds-dark-theme] {
+    --dsw-alias-bg-base: #0A0E22;
+    --dsw-alias-label-primary: #EEF2FF;
+    --dsw-alias-bg-layer-1: #161E3D;
+    --dsw-alias-border-l2: #42528A;
+    --dsw-alias-label-secondary: #B0BDE0;
+    --dsw-alias-brand-primary: #F4C95D;
+  }
+  body[data-dsh-skin] { --skin-artwork: url("./hero.webp"); --skin-sidebar-artwork: url("./sidebar.webp"); }
   .demo_sidebarCol { padding: 18px 14px; display: flex; flex-direction: column; gap: 12px; }
   .demo_centerCol { padding: 28px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; }
   .demo_card { width: min(560px, 100%); padding: 18px; position: relative; }
   .demo_swatch { display: inline-flex; gap: 8px; margin-top: 8px; font-size: 12px; }
   .demo_dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; border: 1px solid #42528A; }
+  @media (max-width: 640px) {
+    body { grid-template-columns: 1fr; }
+    .demo_sidebarCol { display: none; }
+  }
 </style>
 </head>
 <body data-dsh-skin="starlight-conductor" data-ds-dark-theme="true">
@@ -22,7 +42,9 @@
     <div style="font-size:12px;color:#B0BDE0;">Starlight Conductor</div>
   </aside>
   <main class="demo_centerCol">
-    <div style="font-size:20px;font-weight:700;">星穹列车长 · Starlight Conductor</div>
+    <div class="demo_composerHero">
+      <h1 class="demo_headline" style="font-size:20px;text-align:center;"><span class="demo_titleGroup">星穹列车长 · Starlight Conductor</span></h1>
+    </div>
     <p style="font-size:13px;color:#B0BDE0;max-width:460px;text-align:center;">深邃星穹靛蓝与香槟金星轨，银河铁道列车长提灯领航你的每一次灵感跃迁。</p>
     <div class="demo_composerStack" style="width:min(560px,100%);">
       <div class="demo_card">

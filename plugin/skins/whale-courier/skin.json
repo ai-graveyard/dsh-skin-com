@@ -57,6 +57,7 @@
   "artwork": "courier.webp",
   "sidebarArtwork": "courier-sidebar.webp",
   "featured": false,
+  "motion": true,
   "designPattern": "maritime-illustration",
   "category": "featured"
 }

@@ -5,14 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>夜城骇客 · Night Circuit — DSH Skin #13</title>
 <link rel="stylesheet" href="./skin.css">
+<link rel="stylesheet" href="../../motion.css">
+
 <style>
+  @media (prefers-reduced-motion: no-preference) {
+    body[data-dsh-skin] .demo_composerHero .demo_headline:has(> .demo_titleGroup)::after { background-image: url("./motion.svg"); }
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { min-height: 100vh; display: grid; grid-template-columns: 240px 1fr; background: #070B12; color: #E6F4FF; }
+  /* In Desktop these values come from tokens.dark.json. */
+  body[data-ds-dark-theme] {
+    --dsw-alias-bg-base: #070B12;
+    --dsw-alias-label-primary: #E6F4FF;
+    --dsw-alias-bg-layer-1: #101828;
+    --dsw-alias-border-l2: #2B4A66;
+    --dsw-alias-label-secondary: #9BB8CE;
+    --dsw-alias-brand-primary: #2EE6E6;
+  }
+  body[data-dsh-skin] { --skin-artwork: url("./hero.webp"); --skin-sidebar-artwork: url("./sidebar.webp"); }
   .demo_sidebarCol { padding: 18px 14px; display: flex; flex-direction: column; gap: 12px; }
   .demo_centerCol { padding: 28px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; }
   .demo_card { width: min(560px, 100%); padding: 18px; position: relative; }
   .demo_swatch { display: inline-flex; gap: 8px; margin-top: 8px; font-size: 12px; }
   .demo_dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; border: 1px solid #2B4A66; }
+  @media (max-width: 640px) {
+    body { grid-template-columns: 1fr; }
+    .demo_sidebarCol { display: none; }
+  }
 </style>
 </head>
 <body data-dsh-skin="night-circuit" data-ds-dark-theme="true">
@@ -22,7 +42,9 @@
     <div style="font-size:12px;color:#9BB8CE;">Night Circuit</div>
   </aside>
   <main class="demo_centerCol">
-    <div style="font-size:20px;font-weight:700;">夜城骇客 · Night Circuit</div>
+    <div class="demo_composerHero">
+      <h1 class="demo_headline" style="font-size:20px;text-align:center;"><span class="demo_titleGroup">夜城骇客 · Night Circuit</span></h1>
+    </div>
     <p style="font-size:13px;color:#9BB8CE;max-width:460px;text-align:center;">深邃黑青极客终端网格，搭配阿丽塔风格仿生机甲黑客立绘与等离子代码刃。</p>
     <div class="demo_composerStack" style="width:min(560px,100%);">
       <div class="demo_card">

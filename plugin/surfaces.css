@@ -1,3 +1,9 @@
+/* Themes paint the column. The web client also fills the inner sidebar,
+   which would otherwise cover the column's textures and companion art. */
+body[data-dsh-skin] [class*="_sidebarCol"] > [data-slot="sidebar"] > [class*="_root"] {
+  background-color: transparent !important;
+}
+
 body[data-dsh-skin] [role="dialog"][data-shortcut-modal="settings"] {
   --dsw-alias-settings-card-fill: var(--skin-settings-surface, var(--skin-surface));
   background: var(--dsw-alias-settings-card-fill) !important;

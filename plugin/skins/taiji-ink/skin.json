@@ -57,5 +57,6 @@
   "artwork": "hero.webp",
   "sidebarArtwork": "sidebar.webp",
   "featured": false,
+  "motion": true,
   "designPattern": "taiji-ink-illustration"
 }

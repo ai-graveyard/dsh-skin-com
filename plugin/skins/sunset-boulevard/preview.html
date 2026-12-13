@@ -5,14 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>落日大道 · Sunset Boulevard — DSH Skin #12</title>
 <link rel="stylesheet" href="./skin.css">
+<link rel="stylesheet" href="../../motion.css">
+
 <style>
+  @media (prefers-reduced-motion: no-preference) {
+    body[data-dsh-skin] .demo_composerHero .demo_headline:has(> .demo_titleGroup)::after { background-image: url("./motion.svg"); }
+  }
+
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { min-height: 100vh; display: grid; grid-template-columns: 240px 1fr; background: #140B21; color: #FCEFF7; }
+  /* In Desktop these values come from tokens.dark.json. */
+  body[data-ds-dark-theme] {
+    --dsw-alias-bg-base: #140B21;
+    --dsw-alias-label-primary: #FCEFF7;
+    --dsw-alias-bg-layer-1: #1F1233;
+    --dsw-alias-border-l2: #5A3A73;
+    --dsw-alias-label-secondary: #C9ADC9;
+    --dsw-alias-brand-primary: #FF72A6;
+  }
+  body[data-dsh-skin] { --skin-artwork: url("./hero.webp"); --skin-sidebar-artwork: url("./sidebar.webp"); }
   .demo_sidebarCol { padding: 18px 14px; display: flex; flex-direction: column; gap: 12px; }
   .demo_centerCol { padding: 28px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 18px; }
   .demo_card { width: min(560px, 100%); padding: 18px; position: relative; }
   .demo_swatch { display: inline-flex; gap: 8px; margin-top: 8px; font-size: 12px; }
   .demo_dot { width: 14px; height: 14px; border-radius: 50%; display: inline-block; border: 1px solid #5A3A73; }
+  @media (max-width: 640px) {
+    body { grid-template-columns: 1fr; }
+    .demo_sidebarCol { display: none; }
+  }
 </style>
 </head>
 <body data-dsh-skin="sunset-boulevard" data-ds-dark-theme="true">
@@ -22,7 +42,9 @@
     <div style="font-size:12px;color:#C9ADC9;">Sunset Boulevard</div>
   </aside>
   <main class="demo_centerCol">
-    <div style="font-size:20px;font-weight:700;">落日大道 · Sunset Boulevard</div>
+    <div class="demo_composerHero">
+      <h1 class="demo_headline" style="font-size:20px;text-align:center;"><span class="demo_titleGroup">落日大道 · Sunset Boulevard</span></h1>
+    </div>
     <p style="font-size:13px;color:#C9ADC9;max-width:460px;text-align:center;">迈阿密落日珊瑚粉、暮色紫与青蓝海风反光，敞篷跑车插画点亮你的新会话。</p>
     <div class="demo_composerStack" style="width:min(560px,100%);">
       <div class="demo_card">

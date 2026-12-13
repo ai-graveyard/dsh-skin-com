@@ -1,5 +1,6 @@
 /* Liquid Glass · 液态玻璃. Light and dark modes scoped to the active skin. */
 body[data-dsh-skin="liquid-glass"] {
+  --skin-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1Q13 7 13 10a5 5 0 0 1-10 0Q3 7 8 1Z M6 10q0 2 2 2' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --skin-bg: #F4F7FC; --skin-ink: #182230; --skin-accent: #0E5FD8;
   --skin-surface: #FFFFFF; --skin-layer: #E7EEF8; --skin-line: #B5C3D8;
   --skin-muted: #4A596D; --skin-action: #0E5FD8; --skin-on-action: #FFFFFF;

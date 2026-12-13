@@ -1,5 +1,6 @@
 /* Braun Control · 工业控制. Light and dark modes scoped to the active skin. */
 body[data-dsh-skin="braun-control"] {
+  --skin-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 12a6 6 0 1 1 12 0 M8 10l3-5 M7 11h2' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --u: 8px;
   --panel: #ffffff;
   --ink: #1a1a1a;

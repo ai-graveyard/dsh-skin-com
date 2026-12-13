@@ -1,5 +1,6 @@
 /* Nordic Linen · 北欧亚麻. Light and dark modes scoped to the active skin. */
 body[data-dsh-skin="nordic-linen"] {
+  --skin-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 14 10 6 M4 12Q0 3 14 2Q14 15 4 12Z' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --cream: #f6f3ed;
   --card: #ffffff;
   --linen: #e8dcc4;

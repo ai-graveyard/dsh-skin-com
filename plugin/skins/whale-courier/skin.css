@@ -1,5 +1,10 @@
 /* Whale Courier · 鲸鱼娘 */
 body[data-dsh-skin="whale-courier"] {
+  --skin-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 7Q6 2 1 3Q2 9 7 9V11L5 14H11L9 11V9Q14 9 15 3Q10 2 8 7Z' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --companion-ratio: 288 / 264;
+  --companion-light: 70% 60%;
+  --companion-tint: #67c3ff;
+  --companion-move: dsh-bob;
   --skin-bg: #F3F8FD;
   --skin-ink: #132B46;
   --skin-accent: #2A5CBF;
@@ -205,6 +210,7 @@ body[data-dsh-skin="whale-courier"] ::selection {
 /* The normal conversation composer has no hero and receives no illustration. */
 body[data-dsh-skin="whale-courier"] [class*="_composerHero"] [class*="_headline"]:has(> [class*="_titleGroup"]) {
   --courier-size: clamp(114px, 22vh, 176px);
+  --motion-width: calc(var(--courier-size) * 432 / 184);
   position: relative;
   margin-block-start: calc(var(--courier-size) + 14px);
 }

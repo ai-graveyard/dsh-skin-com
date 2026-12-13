@@ -1,5 +1,10 @@
 /* Dunhuang Melody · 敦煌飞天 */
 body[data-dsh-skin="dunhuang-melody"] {
+  --skin-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 13Q3 7 8 1Q13 7 8 13Z M8 13Q1 13 1 6Q4 6 6 9 M8 13Q15 13 15 6Q12 6 10 9' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --companion-ratio: 233 / 272;
+  --companion-light: 36% 12%;
+  --companion-tint: #f8b943;
+  --companion-move: dsh-bob;
   --skin-bg: #FAF2E2;
   --skin-ink: #2C1B14;
   --skin-accent: #AD2E20;
@@ -222,6 +227,7 @@ body[data-dsh-skin="dunhuang-melody"] ::selection {
 }
 body[data-dsh-skin="dunhuang-melody"] [class*="_composerHero"] [class*="_headline"]:has(> [class*="_titleGroup"]) {
   --fw-hero-size: clamp(120px, 23vh, 184px);
+  --motion-width: calc(var(--fw-hero-size) * 432 / 184);
   position: relative;
   margin-block-start: calc(var(--fw-hero-size) + 14px);
 }

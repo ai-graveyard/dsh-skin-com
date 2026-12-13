@@ -1,0 +1,57 @@
+/* Only loaded for illustrated themes. Move the existing painting onto its
+   own layer below the session list, retaining the original bottom anchor. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  body[data-dsh-skin] {
+    --companion-image: var(--skin-sidebar-artwork);
+  }
+  body[data-dsh-skin] [class*="_sidebarCol"] {
+    --skin-sidebar-artwork: none;
+    position: relative;
+    isolation: isolate;
+
+    &::before, &::after {
+      position: absolute;
+      z-index: -1;
+      bottom: 84px;
+      left: 50%;
+      translate: -50% 0;
+      width: min(82%, 184px);
+      aspect-ratio: var(--companion-ratio);
+      pointer-events: none;
+      transform-origin: 50% 90%;
+    }
+    &::before {
+      content: "";
+      background: var(--companion-image) center / contain no-repeat;
+      opacity: .55;
+    }
+    &:hover::before {
+      animation: var(--companion-move) 1.2s ease-in-out;
+    }
+    &:hover::after {
+      content: var(--companion-spark, none);
+      background:
+        radial-gradient(ellipse 2px 11px at var(--companion-light), white, transparent),
+        radial-gradient(ellipse 11px 2px at var(--companion-light), white, transparent),
+        radial-gradient(circle 19px at var(--companion-light), var(--companion-tint), transparent);
+      animation: dsh-shine 1.35s ease-out both;
+    }
+  }
+}
+
+@keyframes dsh-bob {
+  35% { transform: translateY(-6px) rotate(-1.5deg); opacity: .72; }
+  70% { transform: translateY(-1px) rotate(1deg); }
+}
+@keyframes dsh-tilt {
+  30% { transform: rotate(3deg); opacity: .7; }
+  68% { transform: rotate(-1.5deg); }
+}
+@keyframes dsh-glow {
+  45% { opacity: .76; filter: drop-shadow(0 0 6px var(--companion-tint)); }
+}
+@keyframes dsh-shine {
+  0%, 100% { opacity: 0; }
+  32% { opacity: .76; }
+  100% { transform: translateY(-10px); }
+}

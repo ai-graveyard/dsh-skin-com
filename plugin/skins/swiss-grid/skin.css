@@ -1,5 +1,6 @@
 /* Swiss Grid · 瑞士网格. Light and dark modes scoped to the active skin. */
 body[data-dsh-skin="swiss-grid"] {
+  --skin-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 2H7V7H2Z M10 2H14V7H10Z M2 10H7V14H2Z M10 10H14V14H10Z' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --bg: #FFFFFF;
   --fg: #000000;
   --accent: #FF0000;

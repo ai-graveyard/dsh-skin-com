@@ -16,12 +16,19 @@ const platforms = {
     cli: '"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"',
     setup: "以下命令使用默认 /Applications 安装路径；自定义路径请相应替换。",
   },
-  other: {
-    label: "Windows / Linux",
+  windows: {
+    label: "Windows",
     cli: "dsh",
     setup: "先在客户端菜单「管理 dsh 命令…」中配置 dsh 命令。Windows 请使用 PowerShell。",
   },
+  linux: {
+    label: "Linux Web",
+    cli: "dsh",
+    setup: "请在运行 Harness 的 Linux 主机上安装，使用同一账号执行 dsh web 启动服务。",
+  },
 };
+
+const platformIds = Object.keys(platforms) as (keyof typeof platforms)[];
 
 export function InstallGuide({
   skin,
@@ -29,30 +36,34 @@ export function InstallGuide({
 }: { skin?: Skin; showAllPlatforms?: boolean }) {
   const { t, skinName } = useSitePreferences();
   const [platform, setPlatform] = useState<keyof typeof platforms>("mac");
-  const { cli, setup } = platforms[platform];
+  const { setup } = platforms[platform];
 
-  function installCommands(commandPrefix: string) {
+  function commandPrefix(id: keyof typeof platforms) {
+    return `${platforms[id].cli} plugin --profile ${id === "linux" ? "web" : "desktop"}`;
+  }
+
+  function installCommands(id: keyof typeof platforms) {
     return (
       <>
-        <CopyCommand command={`${commandPrefix} plugin --profile desktop add ${plugin.name}`} />
+        <CopyCommand command={`${commandPrefix(id)} add ${plugin.name}`} />
         <details className="install-troubleshooting">
           <summary>{t("使用安装包")}</summary>
           <div>
             <p><a href={downloadUrl}>{t("下载安装包")} · v{plugin.version}</a></p>
             <p>{t("在安装包所在的目录打开终端，运行以下命令。")}</p>
-            <CopyCommand command={`${commandPrefix} plugin --profile desktop add ./${archive}`} />
+            <CopyCommand command={`${commandPrefix(id)} add ./${archive}`} />
           </div>
         </details>
       </>
     );
   }
 
-  function maintenanceCommands(commandPrefix: string) {
+  function maintenanceCommands(id: keyof typeof platforms) {
     return (
       <>
-        <CopyCommand command={`${commandPrefix} plugin --profile desktop list --depth 0`} />
+        <CopyCommand command={`${commandPrefix(id)} list --depth 0`} />
         <p>{t("选「原生外观」即可恢复默认样式。要卸载皮肤大全，可运行：")}</p>
-        <CopyCommand command={`${commandPrefix} plugin --profile desktop remove ${plugin.name}`} />
+        <CopyCommand command={`${commandPrefix(id)} remove ${plugin.name}`} />
       </>
     );
   }
@@ -65,7 +76,7 @@ export function InstallGuide({
         </p>
         {!showAllPlatforms && (
           <div className="segmented platform-switch" role="group" aria-label={t("安装系统")}>
-            {(["mac", "other"] as const).map((id) => (
+            {platformIds.map((id) => (
               <button key={id} type="button" aria-pressed={platform === id} onClick={() => setPlatform(id)}>
                 {platforms[id].label}
               </button>
@@ -80,7 +91,7 @@ export function InstallGuide({
         <p>
           <strong>{t("开始前")}</strong>
           {t(
-            "首次打开 DeepSeek Harness 桌面客户端后，请完全退出。",
+            "桌面端请先启动一次再完全退出。使用 Web 界面时请先停止 Harness 服务。",
           )}
           {!showAllPlatforms && t(setup)}
         </p>
@@ -93,14 +104,14 @@ export function InstallGuide({
           </div>
           <div>
             {showAllPlatforms
-              ? Object.values(platforms).map(({ label, cli, setup }) => (
-                  <div className="install-platform" key={label}>
-                    <h4>{label}</h4>
-                    <p>{t(setup)}</p>
-                    {installCommands(cli)}
+              ? platformIds.map((id) => (
+                  <div className="install-platform" key={id}>
+                    <h4>{platforms[id].label}</h4>
+                    <p>{t(platforms[id].setup)}</p>
+                    {installCommands(id)}
                   </div>
                 ))
-              : installCommands(cli)}
+              : installCommands(platform)}
           </div>
         </li>
         <li>
@@ -149,13 +160,13 @@ export function InstallGuide({
             )}
           </p>
           {showAllPlatforms
-            ? Object.values(platforms).map(({ label, cli }) => (
-                <div className="install-platform" key={label}>
-                  <h4>{label}</h4>
-                  {maintenanceCommands(cli)}
+            ? platformIds.map((id) => (
+                <div className="install-platform" key={id}>
+                  <h4>{platforms[id].label}</h4>
+                  {maintenanceCommands(id)}
                 </div>
               ))
-            : maintenanceCommands(cli)}
+            : maintenanceCommands(platform)}
           <p>
             {t(
               "提示 dsh 命令不存在？请在客户端菜单「管理 dsh 命令…」中配置命令，或在 macOS 使用上方默认安装路径。",

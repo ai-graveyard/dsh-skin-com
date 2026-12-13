@@ -5,9 +5,13 @@ import vm from 'node:vm'
 import { getSkinDirectories } from '../plugin/discover-skins.mjs'
 
 const source = await readFile(new URL('../plugin/client.js', import.meta.url), 'utf8')
+const motionCss = await readFile(new URL('../plugin/motion.css', import.meta.url), 'utf8')
 const catalog = await Promise.all((await getSkinDirectories()).map(async (dir) => ({
   listing: JSON.parse(await readFile(join(dir, 'skin.json'), 'utf8')),
   css: await readFile(join(dir, 'skin.css'), 'utf8'),
+  motion: await readFile(join(dir, 'motion.svg'), 'base64').catch(error => {
+    if (error.code !== 'ENOENT') throw error
+  }),
 })))
 catalog.sort((a, b) => a.listing.order - b.listing.order)
 
@@ -70,7 +74,8 @@ function activate(locale = 'zh-CN') {
       },
     },
   })
-  const groups = () => picker().children.slice(1)
+  const groups = () => picker().children.filter(child => child.props?.['data-group'])
+  const controls = () => picker().children.find(child => child.props?.className === 'dsh-skin-motion').children[1]
   const cards = () => groups().flatMap((group) => {
     const grid = group.children[1]
     assert.equal(grid.props.role, 'group')
@@ -78,6 +83,13 @@ function activate(locale = 'zh-CN') {
     return grid.children
   })
   return {
+    motion() {
+      const pressed = controls().children.filter(button => button.props['aria-pressed'])
+      assert.equal(pressed.length, 1)
+      return pressed[0].props['data-motion']
+    },
+    motionTitle() { return controls().props['aria-label'] },
+    setMotion(level) { controls().children.find(button => button.props['data-motion'] === level).props.onClick() },
     groupTitles() { return groups().map((group) => group.children[0].children[0].children[0]) },
     names() { return cards().map((card) => card.children[1].children[0].children[0]) },
     setAppearance(scheme) { colorScheme = scheme },
@@ -101,11 +113,15 @@ function checkOriginal(marker) {
   assert.equal(layers.size, 0)
 }
 
-function checkTheme({ listing, css }) {
+function checkTheme({ listing, css, motion }) {
   assert.equal(document.body.dataset.dshSkin, listing.slug)
   assert.equal(styles.size, 1)
   const style = [...styles][0].textContent
   assert.ok(style.startsWith(css))
+  if (listing.motion) {
+    assert.ok(motion && style.includes(`--skin-motion: url("data:image/svg+xml;base64,${motion}")`))
+    assert.ok(style.includes(motionCss.trim()))
+  }
   assert.match(style.slice(css.length), /_composerStack.*data-trigger-menu.*role="listbox"/)
   assert.equal(layers.size, 1)
   const base = layers.get('dsh-skin-com')['--dsw-alias-bg-base']
@@ -114,6 +130,8 @@ function checkTheme({ listing, css }) {
 
 let active = activate()
 checkOriginal()
+assert.equal(active.motion(), 'gentle')
+assert.equal(active.motionTitle(), '皮肤动效')
 assert.equal(active.selected(), '')
 assert.equal(active.previewBackground(''), '#FFFFFF')
 assert.deepEqual(active.groupTitles(), ['经典风格', '特色形象'])
@@ -130,6 +148,21 @@ for (const theme of catalog) {
   active.choose(theme.listing.slug)
   assert.equal(active.selected(), theme.listing.slug)
   checkTheme(theme)
+  if (!theme.listing.motion) continue
+  const style = [...styles][0]
+  const tokens = layers.get('dsh-skin-com')
+  assert.match(style.textContent, /--skin-mark: url/)
+  assert.equal(style.textContent.includes('@keyframes dsh-bob'), !!theme.listing.sidebarArtwork)
+  assert.ok(!style.textContent.includes('[data-sending]'))
+  active.setMotion('rich')
+  assert.equal(active.motion(), 'rich')
+  assert.match(style.textContent, /\[data-sending\]/)
+  active.setMotion('off')
+  assert.equal(active.motion(), 'off')
+  assert.doesNotMatch(style.textContent, /@keyframes dsh-|\[data-chat-running\]/)
+  assert.equal(layers.get('dsh-skin-com'), tokens)
+  active.setMotion('gentle')
+  checkTheme(theme)
 }
 
 active.setAppearance('dark')
@@ -144,11 +177,20 @@ for (const { listing } of catalog) {
   assert.equal(active.previewBackground(listing.slug), listing.colors[0])
 }
 
+active.setMotion('rich')
 active.close()
 checkOriginal()
 assert.equal(storageListeners.size, 0)
 
 active = activate('en')
+assert.equal(active.motionTitle(), 'Skin motion')
+assert.equal(active.motion(), 'rich')
+storage.set('dsh-skin.motion', 'off')
+for (const listener of storageListeners) listener({ key: 'dsh-skin.motion' })
+assert.equal(active.motion(), 'off')
+storage.set('dsh-skin.motion', 'unknown')
+for (const listener of storageListeners) listener({ key: 'dsh-skin.motion' })
+assert.equal(active.motion(), 'gentle')
 checkTheme(catalog.at(-1))
 assert.equal(active.selected(), catalog.at(-1).listing.slug)
 assert.deepEqual(active.groupTitles(), ['Classic Styles', 'Featured Worlds'])

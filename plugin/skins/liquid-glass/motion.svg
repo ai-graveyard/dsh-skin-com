@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 80" fill="none">
+  <defs>
+    <radialGradient id="glass" cx=".48" cy=".4" r=".61">
+      <stop stop-color="#f1fcff" stop-opacity=".3"/>
+      <stop offset=".53" stop-color="#92d8ff" stop-opacity=".47"/>
+      <stop offset=".78" stop-color="#3574f5" stop-opacity=".82"/>
+      <stop offset=".93" stop-color="#76c0fc"/>
+      <stop offset="1" stop-color="#e1f6ff"/>
+      <animate attributeName="cx" values=".37;.6;.37" dur="8s" repeatCount="indefinite"/>
+    </radialGradient>
+    <linearGradient id="edge" x1=".3" y1="0" x2=".5" y2="1">
+      <stop stop-color="#75bbff"/>
+      <stop offset=".21" stop-color="#fafdff"/>
+      <stop offset=".55" stop-color="#5c96f7"/>
+      <stop offset=".86" stop-color="#163dbe"/>
+      <stop offset="1" stop-color="#5bb8ff"/>
+    </linearGradient>
+    <linearGradient id="caustic" x2=".95" y2=".2">
+      <stop stop-color="#b4fbff" stop-opacity=".24"/>
+      <stop offset=".4" stop-color="#eeffff"/>
+      <stop offset=".71" stop-color="#97eeff"/>
+      <stop offset="1" stop-color="#72acff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ray">
+      <stop stop-color="#5498ff" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#68bdff"/>
+      <stop offset=".55" stop-color="#4475ff"/>
+      <stop offset=".84" stop-color="#78a8ec"/>
+      <stop offset="1" stop-color="#75a9ff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#3789ff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#3875ff" stop-opacity="0"/>
+    </radialGradient>
+    <g id="lens">
+      <circle r="25" fill="url(#glass)" stroke="url(#edge)" stroke-width="1"/>
+      <path fill="url(#caustic)" d="M-21 2Q-12 25 14 10Q10 22-4 21Q-20 17-21 2Z">
+        <animate attributeName="d" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"
+          values="M-21 2Q-12 25 14 10Q10 22-4 21Q-20 17-21 2Z;
+                  M-11 16Q12 24 21-2Q20 15 9 19Q-3 25-11 16Z;
+                  M-21 2Q-12 25 14 10Q10 22-4 21Q-20 17-21 2Z"/>
+      </path>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="-8;35;-8" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/>
+        <path fill="white" fill-opacity=".89" d="M-18-11C-12-23 3-24 12-18Q2-20-10-10Q-22-2-18-11Z"/>
+        <circle cx="-18" cy="-3" r="1.6" fill="white"/>
+      </g>
+      <path stroke="#e3fcff" stroke-width="1.4" stroke-linecap="round" d="M20-10Q27 8 10 20"/>
+    </g>
+  </defs>
+  <ellipse cx="128" cy="71" rx="39" ry="5" fill="url(#shadow)">
+    <animate attributeName="rx" values="29;42;29" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values=".85;.35;.85" dur="8s" repeatCount="indefinite"/>
+  </ellipse>
+  <path stroke="url(#ray)" stroke-width="1.2" d="M16 42Q67 18 120 39T240 33">
+    <animate attributeName="d" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"
+      values="M16 42Q67 18 120 39T240 33;M16 37Q65 65 122 33T240 42;M16 42Q67 18 120 39T240 33"/>
+  </path>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="128 41;128 30;128 41" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/>
+    <use href="#lens"/>
+  </g>
+  <g>
+    <animateMotion path="M80 29C94 21 102 46 79 54S66 37 80 29Z" dur="8s" repeatCount="indefinite"/>
+    <use href="#lens" transform="scale(.44)"/>
+  </g>
+  <g>
+    <animateMotion path="M174 46C196 48 185 24 168 23S151 44 174 46Z" dur="8s" repeatCount="indefinite"/>
+    <use href="#lens" transform="scale(.34)"/>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="translate" values="0 5;0 -6;0 5" dur="4s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/>
+    <use href="#lens" transform="translate(52 44) scale(.16)"/>
+    <use href="#lens" transform="translate(203 30) scale(.19)"/>
+  </g>
+</svg>

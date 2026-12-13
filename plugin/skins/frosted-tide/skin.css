@@ -1,5 +1,6 @@
 /* Frosted Tide · 雾潮. Light and dark modes scoped to the active skin. */
 body[data-dsh-skin="frosted-tide"] {
+  --skin-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 6Q4 2 8 6T15 6 M1 11Q4 7 8 11T15 11' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --bg0: #0d0f26;
   --bg1: #171a3d;
   --fg: #f4f5ff;

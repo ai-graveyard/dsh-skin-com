@@ -1,5 +1,6 @@
 /* Editorial Paper · 纸上编辑. Light and dark modes scoped to the active skin. */
 body[data-dsh-skin="editorial-paper"] {
+  --skin-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 2H13V14H3Z M5.5 5H10.5 M5.5 8H10.5 M5.5 11H8' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --paper: #FAF7F0;
   --ink: #141414;
   --ink-soft: #3E3A33;

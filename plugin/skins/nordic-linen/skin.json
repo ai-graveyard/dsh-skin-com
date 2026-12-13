@@ -45,6 +45,7 @@
   },
   "official": true,
   "featured": false,
+  "motion": true,
   "designPattern": "scandinavian",
   "dark": {
     "colors": [

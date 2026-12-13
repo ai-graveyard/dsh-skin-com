@@ -4,7 +4,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>鲸鱼娘 · Whale Courier</title>
 <link rel="stylesheet" href="skin.css">
+<link rel="stylesheet" href="../../motion.css">
+
 <style>
+  @media (prefers-reduced-motion: no-preference) {
+    body[data-dsh-skin] .demo_composerHero .demo_headline:has(> .demo_titleGroup)::after { background-image: url("./motion.svg"); }
+  }
+
   * { box-sizing: border-box; }
   body { margin: 0; background: #F3F8FD; color: #132B46; }
   .layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: 100vh; }
@@ -13,7 +19,7 @@
   [role="treeitem"] { padding: 12px; }
   main { display: grid; align-content: center; padding: 32px; }
   .welcome { width: min(100%, 640px); margin: auto; text-align: center; }
-  .courier { display: block; width: clamp(110px, 26vh, 190px); margin: 0 auto 12px; }
+  body { --skin-artwork: url("./courier.webp"); }
   h1 { margin: 0 0 22px; font-size: 26px; font-weight: 600; }
   .demo_card { position: relative; padding: 16px; text-align: start; }
   .courier-sidebar { width: 100%; height: 106px; margin-top: auto; object-fit: contain; object-position: right; border-radius: 14px; background: #D9EBF8; }
@@ -37,8 +43,9 @@
     </aside>
     <main class="demo_centerCol">
       <section class="welcome demo_composerStack">
-        <img class="courier" src="courier.webp" width="448" alt="" style="height: auto">
-        <h1>探索未至之境</h1>
+        <div class="demo_composerHero">
+          <h1 class="demo_headline"><span class="demo_titleGroup">探索未至之境</span></h1>
+        </div>
         <div class="demo_card">
           <div contenteditable="true" role="textbox" aria-label="消息">描述你想要构建的内容</div>
           <footer>

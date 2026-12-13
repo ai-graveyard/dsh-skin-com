@@ -1537,24 +1537,6 @@ details[open] > summary > span:last-child {
 .skin-preview-whale-courier .preview-courier-sidebar + .preview-settings {
   margin-top: 0;
 }
-.skin-preview-whale-courier .preview-courier {
-  display: grid;
-  flex: 1;
-  align-content: center;
-  justify-items: center;
-  gap: 8px;
-  padding: 10px 12px;
-}
-.skin-preview-whale-courier .preview-courier img {
-  display: block;
-  width: clamp(104px, 15cqw, 168px);
-  height: auto;
-}
-.skin-preview-whale-courier .preview-courier h3 {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-}
 .skin-preview-liquid-glass .preview-main {
   background:
     radial-gradient(ellipse at 18% 12%, #5caeff38, transparent 58%),
@@ -1616,6 +1598,7 @@ details[open] > summary > span:last-child {
 }
 /* Keep the complete desktop window in the frame at every size. */
 .skin-preview-frame {
+  position: relative;
   --preview-canvas-width: 640px;
   container-type: inline-size;
   width: 100%;
@@ -1628,6 +1611,59 @@ details[open] > summary > span:last-child {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+/* The same new-session layout is used by the Chinese and English captures. */
+.skin-motion {
+  --motion-bottom: 0px;
+  --motion-width: calc(100% * 432 / 184);
+  position: relative;
+  pointer-events: none;
+  aspect-ratio: 1;
+}
+.skin-motion[data-kind="ornament"] {
+  --motion-width: 100%;
+  aspect-ratio: 256 / 80;
+}
+.skin-motion[data-redraw]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--skin-artwork) center / contain no-repeat;
+}
+.skin-preview-frame > .skin-motion {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 1280 × 800 captures. Art is centred at (777, 293). */
+  .skin-preview-frame > .skin-motion[data-scene] {
+    display: block;
+    position: absolute;
+    width: calc(184 / 1280 * 100%);
+    left: calc(777 / 1280 * 100%);
+    top: calc(293 / 800 * 100%);
+    translate: -50% -50%;
+  }
+  .skin-preview-frame > .skin-motion[data-kind="ornament"] {
+    width: 20%;
+    top: calc(232 / 800 * 100%);
+  }
+  .skin-preview-frame > .skin-motion[data-scene="whale-courier"] {
+    width: calc(176 / 1280 * 100%);
+    --capture-bg: #f5f8fe;
+  }
+  .skin-preview-frame > .skin-motion[data-scene="dunhuang-melody"] {
+    --capture-bg: #f9f2e4;
+  }
+  .skin-preview-frame > .skin-motion[data-redraw]:not([data-offscreen]) {
+    background: var(--capture-bg);
+    box-shadow: 0 0 0 0.5cqw var(--capture-bg);
+  }
+  /* Leave offscreen gallery cards as still captures, without decoding SVGs. */
+  .skin-preview-frame .skin-motion[data-offscreen]::after,
+  .skin-preview-frame > .skin-motion[data-offscreen]::before {
+    display: none;
+  }
 }
 .skin-preview {
   width: max(100cqw, var(--preview-canvas-width));
@@ -2700,6 +2736,28 @@ html[data-locale="en"] .detail-hero h1 {
 }
 .skin-preview-dunhuang-melody .preview-main {
   background-image: radial-gradient(circle at 50% 32%, rgba(232, 174, 74, 0.22), transparent 66%), radial-gradient(ellipse at 88% 88%, rgba(34, 148, 136, 0.18), transparent 60%);
+}
+.skin-preview .preview-welcome {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: 0;
+}
+.preview-welcome .skin-motion {
+  width: clamp(104px, 15cqw, 184px);
+}
+.preview-welcome .skin-motion[data-kind="ornament"] {
+  width: clamp(148px, 20cqw, 256px);
+}
+.preview-welcome h3 {
+  margin: 0;
+  font-size: 16px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview-welcome .skin-motion[data-kind="ornament"] {
+    display: none;
+  }
 }
 .skin-preview-jiangnan-rain .preview-main {
   background-image: repeating-linear-gradient(112deg, rgba(94, 158, 152, 0.05) 0 1px, transparent 1px 16px), radial-gradient(circle at 86% 18%, rgba(217, 127, 140, 0.12), transparent 58%);

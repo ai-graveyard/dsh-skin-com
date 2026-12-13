@@ -8,6 +8,8 @@ export type Skin = {
   slug: string;
   order: number;
   category: "classic" | "featured";
+  motion?: boolean;
+  artwork?: string;
   name: string;
   nameZh?: string;
   official?: boolean;

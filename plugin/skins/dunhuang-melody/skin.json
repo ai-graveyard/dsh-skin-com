@@ -55,6 +55,7 @@
     }
   },
   "artwork": "hero.webp",
+  "motion": true,
   "sidebarArtwork": "sidebar.webp",
   "featured": false,
   "designPattern": "dunhuang-mural-illustration"

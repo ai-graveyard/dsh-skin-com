@@ -12,7 +12,6 @@ export function CopyCommand({ command }: { command: string }) {
     };
   }, [command]);
   async function copy() {
-    const { t } = useSitePreferences();
     try {
       await navigator.clipboard.writeText(command);
       setStatus("copied");

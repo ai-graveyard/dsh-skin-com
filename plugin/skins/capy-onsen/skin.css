@@ -1,5 +1,10 @@
 /* Capy Onsen · 卡皮巴拉温泉 */
 body[data-dsh-skin="capy-onsen"] {
+  --skin-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 5C1 2 0 15 8 14C16 15 15 2 8 5Z M8 5Q7 1 13 1Q13 4 8 5 M6 7L5 8' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --companion-ratio: 272 / 172;
+  --companion-light: 31% 37%;
+  --companion-tint: #ffe184;
+  --companion-move: dsh-bob;
   --skin-bg: #F2F6F1;
   --skin-ink: #162A29;
   --skin-accent: #1B736C;
@@ -222,6 +227,7 @@ body[data-dsh-skin="capy-onsen"] ::selection {
 }
 body[data-dsh-skin="capy-onsen"] [class*="_composerHero"] [class*="_headline"]:has(> [class*="_titleGroup"]) {
   --fw-hero-size: clamp(120px, 23vh, 184px);
+  --motion-width: calc(var(--fw-hero-size) * 432 / 184);
   position: relative;
   margin-block-start: calc(var(--fw-hero-size) + 14px);
 }

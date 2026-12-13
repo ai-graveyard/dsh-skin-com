@@ -28,7 +28,7 @@ export function InstallContent() {
             </div>
             <InstallGuide showAllPlatforms />
             <p className="section-note">
-              {t("皮肤大全 v0.1.0 已在 macOS 的 DeepSeek Harness Desktop 0.2.2-rc.5 上验证安装与主题切换。Windows 和 Linux 的实机结果尚未记录。")}{" "}
+              {t("已在 macOS 桌面端和 Ubuntu 的 Harness Web 界面验证全部 20 款皮肤，版本均为 0.2.2-rc.5。Windows 尚未实测。")}{" "}
               <a className="text-link" href={`${repositoryUrl}/blob/main/DESKTOP-QA.md`}>{t("验收记录")}</a>
             </p>
           </section>

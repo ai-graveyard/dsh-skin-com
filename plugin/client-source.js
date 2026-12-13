@@ -4,6 +4,8 @@ const { createElement, useSyncExternalStore } = require('react')
 const inject = ['theme', 'slots', 'locale']
 const CONFIG_SLOT = 'plugins.bundle.config'
 const STORAGE_KEY = 'dsh-skin.theme'
+const MOTION_KEY = 'dsh-skin.motion'
+const MOTION_LEVELS = ['off', 'gentle', 'rich']
 const ORIGINAL = ''
 const ORIGINAL_LIGHT = {
   id: ORIGINAL,
@@ -55,15 +57,28 @@ function normalize(value) {
   return themesById.has(value) ? value : ORIGINAL
 }
 
-function storedTheme() {
+function readPreference(key) {
   try {
-    return normalize(window.localStorage.getItem(STORAGE_KEY))
+    return window.localStorage.getItem(key)
   } catch {
-    return ORIGINAL
+    return null
   }
 }
 
-function applyTheme(ctx, theme) {
+function writePreference(key, value) {
+  try {
+    window.localStorage.setItem(key, value)
+  } catch {
+    // Keep this window's selection when storage is unavailable.
+  }
+}
+
+function storedMotion() {
+  const value = readPreference(MOTION_KEY)
+  return MOTION_LEVELS.includes(value) ? value : 'gentle'
+}
+
+function applyTheme(ctx, theme, level) {
   // Share the DOM stack with older single-theme plugins while users migrate.
   const key = Symbol.for('dsh-skin.active-layers.v1')
   const state = document[key] ??= {
@@ -75,20 +90,26 @@ function applyTheme(ctx, theme) {
   style.dataset.plugin = PACKAGE_ID
   style.dataset.pluginCss = PACKAGE_ID + '/skin.css'
   const artwork = [
+    theme.motion && `--skin-motion: url("${theme.motion}");`,
     theme.artwork && `--skin-artwork: url("${theme.artwork}");`,
     theme.sidebarArtwork && `--skin-sidebar-artwork: url("${theme.sidebarArtwork}");`,
   ].filter(Boolean)
-  style.textContent = theme.css + "\n" + SURFACE_CSS
-  if (artwork.length) {
-    style.textContent += `\nbody[data-dsh-skin="${theme.id}"] { ${artwork.join(' ')} }\n`
+  const base = theme.css + "\n" + SURFACE_CSS + (artwork.length
+    ? `\nbody[data-dsh-skin="${theme.id}"] { ${artwork.join(' ')} }\n` : '')
+  function setMotion(value) {
+    const enabled = theme.motion && value !== 'off'
+    style.textContent = base + (enabled ? "\n" + MOTION_CSS : '') +
+      (enabled && theme.sidebarArtwork ? "\n" + COMPANION_CSS : '') +
+      (enabled && value === 'rich' ? "\n" + RICH_CSS : '')
   }
+  setMotion(level)
 
   const restoreTokens = ctx.theme.overrideTokens(PACKAGE_ID, theme.tokens)
   state.layers.push(layer)
   document.body.dataset.dshSkin = theme.id
   document.head.appendChild(style)
 
-  return () => {
+  function dispose() {
     style.remove()
     restoreTokens()
     const index = state.layers.indexOf(layer)
@@ -99,46 +120,61 @@ function applyTheme(ctx, theme) {
     else document.body.dataset.dshSkin = active
     if (state.layers.length === 0) delete document[key]
   }
+  return { dispose, setMotion }
 }
 
 function apply(ctx) {
   let selected = ORIGINAL
-  let disposeTheme
+  let motion = storedMotion()
+  let activeTheme
   const listeners = new Set()
   const subscribe = (listener) => {
     listeners.add(listener)
     return () => listeners.delete(listener)
   }
   const getSelected = () => selected
+  const getMotion = () => motion
   const subscribeLocale = (listener) => ctx.locale.subscribe(listener)
   const getLocale = () => ctx.locale.getSnapshot().active
   const subscribeAppearance = (listener) => ctx.on('theme/change', listener)
   const getAppearance = () => ctx.theme.getTheme().active.colorScheme
 
-  function switchTheme(id) {
+  function switchTheme(id, level = motion) {
     const next = normalize(id)
-    if (next === selected) return
-    const theme = themesById.get(next)
-    disposeTheme?.()
-    disposeTheme = theme ? applyTheme(ctx, theme) : undefined
+    if (next === selected && level === motion) return
+    if (next === selected) {
+      activeTheme?.setMotion(level)
+    } else {
+      const theme = themesById.get(next)
+      activeTheme?.dispose()
+      activeTheme = theme ? applyTheme(ctx, theme, level) : undefined
+    }
+    motion = level
     selected = next
     for (const listener of listeners) listener()
   }
 
   function selectTheme(id) {
     switchTheme(id)
-    try {
-      window.localStorage.setItem(STORAGE_KEY, selected)
-    } catch {
-      // The selected theme remains usable in this window if persistence is unavailable.
-    }
+    writePreference(STORAGE_KEY, selected)
+  }
+
+  function selectMotion(level) {
+    switchTheme(selected, level)
+    writePreference(MOTION_KEY, level)
   }
 
   function ThemePicker() {
     const value = useSyncExternalStore(subscribe, getSelected)
+    const level = useSyncExternalStore(subscribe, getMotion)
     const chinese = useSyncExternalStore(subscribeLocale, getLocale).toLowerCase().startsWith('zh')
     const dark = useSyncExternalStore(subscribeAppearance, getAppearance) === 'dark'
     const original = dark ? ORIGINAL_DARK : ORIGINAL_LIGHT
+    const motionTitle = chinese ? '皮肤动效' : 'Skin motion'
+    const labels = chinese ? ['关闭', '轻柔', '丰富'] : ['Off', 'Gentle', 'Rich']
+    const hints = chinese
+      ? ['关闭皮肤动画，保留静态插画。', '新会话和回复图标会动，部分主题还有侧栏和印章互动。', '额外开启主图淡入、侧栏微光和发送光圈。']
+      : ['Keep the static artwork.', 'Animate the welcome screen and reply icon, plus sidebar art and seals where available.', 'Add a fade-in, sidebar glow and send ripple.']
     const classicThemes = THEMES.filter((theme) => theme.category !== 'featured')
     const featuredThemes = THEMES.filter((theme) => theme.category === 'featured')
     const groups = [
@@ -171,6 +207,20 @@ function apply(ctx) {
     ))
     return createElement('section', { className: 'dsh-skin-picker' },
       createElement('style', null, PICKER_CSS),
+      createElement('div', { className: 'dsh-skin-motion' },
+        createElement('div', null,
+          createElement('h3', null, motionTitle),
+          createElement('small', null, hints[MOTION_LEVELS.indexOf(level)]),
+          createElement('small', { className: 'dsh-skin-reduced' },
+            chinese ? '系统已开启减少动态效果，皮肤动效已暂停。' : 'System reduced motion is on. Skin motion is paused.'),
+        ),
+        createElement('div', { role: 'group', 'aria-label': motionTitle },
+          ...MOTION_LEVELS.map((id, i) => createElement('button', {
+            key: id, type: 'button', 'aria-pressed': level === id,
+            'data-motion': id, title: hints[i], onClick: () => selectMotion(id),
+          }, labels[i])),
+        ),
+      ),
       ...groups.map((group) => createElement('div', {
         key: group.key,
         className: 'dsh-skin-picker-group',
@@ -187,14 +237,16 @@ function apply(ctx) {
   }
 
   ctx.effect(() => {
-    switchTheme(storedTheme())
+    switchTheme(readPreference(STORAGE_KEY), storedMotion())
     const syncTheme = (event) => {
-      if (event.key === STORAGE_KEY || event.key === null) switchTheme(storedTheme())
+      if (event.key === STORAGE_KEY || event.key === MOTION_KEY || event.key === null) {
+        switchTheme(readPreference(STORAGE_KEY), storedMotion())
+      }
     }
     window.addEventListener('storage', syncTheme)
     return () => {
       window.removeEventListener('storage', syncTheme)
-      disposeTheme?.()
+      activeTheme?.dispose()
     }
   }, PACKAGE_ID + ': apply selected theme')
 

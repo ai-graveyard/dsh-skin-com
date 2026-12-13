@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 224" fill="none">
+  <defs>
+    <radialGradient id="aureole">
+      <stop stop-color="#ffce6a" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#f0b440" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold">
+      <stop stop-color="#c58328" stop-opacity="0"/>
+      <stop offset=".2" stop-color="#cc8627"/>
+      <stop offset=".46" stop-color="#ffe196"/>
+      <stop offset=".8" stop-color="#dc982f"/>
+      <stop offset="1" stop-color="#ce8530" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="silk">
+      <stop stop-color="#ae3b22" stop-opacity="0"/>
+      <stop offset=".22" stop-color="#dc6636" stop-opacity=".35"/>
+      <stop offset=".5" stop-color="#f9bb4b" stop-opacity=".65"/>
+      <stop offset=".82" stop-color="#389b8c" stop-opacity=".44"/>
+      <stop offset="1" stop-color="#147c75" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lotus" x2=".3" y2="1">
+      <stop stop-color="#b74827"/>
+      <stop offset=".62" stop-color="#e4914d"/>
+      <stop offset="1" stop-color="#ffdc82"/>
+    </linearGradient>
+    <g id="petal">
+      <path fill="url(#lotus)" d="M0 -7Q7 0 0 7Q-5 1 0-7"/>
+      <path stroke="#ffe393" stroke-width=".6" d="M0 6Q2 1 1-3"/>
+    </g>
+    <g id="spark">
+      <path fill="#e7a333" d="M0-7Q.5-.5 5 0Q.5.5 0 7Q-.5.5-5 0Q-.5-.5 0-7"/>
+      <circle r="1.1" fill="#fff1b3"/>
+      <animate attributeName="opacity" values=".1;1;.2;.1" dur="4s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="scale" values=".4;1;.55;.4" dur="4s" repeatCount="indefinite"/>
+    </g>
+  </defs>
+
+  <circle cx="205" cy="102" r="101" fill="url(#aureole)">
+    <animate attributeName="opacity" values=".48;1;.48" dur="8s" repeatCount="indefinite"/>
+  </circle>
+  <!-- Tapered silk moves out of phase with the figure. -->
+  <path fill="url(#silk)">
+    <animate attributeName="d" dur="8s" repeatCount="indefinite" calcMode="spline"
+      keySplines=".33 .1 .67 .67;.33 .33 .67 .95;.33 .05 .67 .67;.33 .33 .67 .9"
+        values="M8 151C90 168 87 49 200 102S324 187 424 94C337 207 299 151 200 111S99 179 8 151Z;
+                M8 136C84 184 102 64 200 103S338 185 424 107C333 204 282 145 200 113S91 199 8 136Z;
+                M8 91C87 156 99 87 200 106S334 115 424 142C329 126 287 137 200 115S95 174 8 91Z;
+                M8 109C101 117 114 56 200 104S354 145 424 112C334 174 278 151 200 114S105 130 8 109Z;
+                M8 151C90 168 87 49 200 102S324 187 424 94C337 207 299 151 200 111S99 179 8 151Z"/>
+  </path>
+  <g stroke="url(#gold)" stroke-width=".9">
+    <path id="thread">
+      <animate attributeName="d" dur="8s" repeatCount="indefinite" calcMode="spline"
+        keySplines=".33 .1 .67 .67;.33 .33 .67 .95;.33 .05 .67 .67;.33 .33 .67 .9"
+        values="M8 151C90 168 87 49 200 102S324 187 424 94;
+                M8 136C84 184 102 64 200 103S338 185 424 107;
+                M8 91C87 156 99 87 200 106S334 115 424 142;
+                M8 109C101 117 114 56 200 104S354 145 424 112;
+                M8 151C90 168 87 49 200 102S324 187 424 94"/>
+    </path>
+    <use href="#thread" opacity=".55" transform="translate(0 3)"/>
+    <use href="#thread" stroke-dasharray=".5 6.5" stroke-linecap="round" stroke-width="1.7" transform="translate(0 -6)">
+      <animate attributeName="stroke-dashoffset" from="0" to="-112" dur="8s" repeatCount="indefinite"/>
+    </use>
+    <path opacity=".72" d="M25 149C110 99 101 183 74 159C40 128 120 72 199 116S316 177 354 96C370 61 335 60 336 82C338 119 379 125 411 97">
+      <animateTransform attributeName="transform" type="translate" values="0 -9;0 11;0 -9" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1"/>
+    </path>
+  </g>
+
+  <!-- Lotus petals turn edge-on as they follow the two currents. -->
+  <g>
+    <animateMotion path="M136 186C74 180 123 127 81 106S70 49 102 25" dur="8s" begin="-2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;.95;.8;0" dur="8s" begin="-2s" repeatCount="indefinite"/>
+    <g>
+      <animateTransform attributeName="transform" type="rotate" from="22" to="382" dur="8s" repeatCount="indefinite"/>
+      <use href="#petal"><animateTransform attributeName="transform" type="scale" values="1 1;.18 1;1 1" dur="4s" repeatCount="indefinite"/></use>
+    </g>
+  </g>
+  <g>
+    <animateMotion path="M271 205C333 172 287 139 337 115S349 66 321 28" dur="8s" begin="-5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;.95;.8;0" dur="8s" begin="-5s" repeatCount="indefinite"/>
+    <use href="#petal"><animateTransform attributeName="transform" type="rotate" from="140" to="-220" dur="8s" repeatCount="indefinite"/></use>
+  </g>
+  <g>
+    <animateMotion path="M129 111Q76 63 145 43T200 9" dur="8s" begin="-3s" repeatCount="indefinite" rotate="auto"/>
+    <animate attributeName="opacity" values="0;.8;.9;0" dur="8s" begin="-3s" repeatCount="indefinite"/>
+    <use href="#petal" transform="scale(.68) rotate(55)"/>
+  </g>
+
+  <g>
+    <use href="#spark" x="126" y="78"/>
+    <use href="#spark" x="301" y="160">
+      <animate attributeName="opacity" values="1;.2;1" dur="8s" repeatCount="indefinite"/>
+    </use>
+    <use href="#spark" x="275" y="49"/>
+    <animateTransform attributeName="transform" type="translate" values="0 6;6 -9;0 6" dur="8s" repeatCount="indefinite"/>
+  </g>
+  <g fill="#d89a3a">
+    <circle cx="110" cy="159" r="1.7"/><circle cx="99" cy="145" r=".9"/>
+    <circle cx="134" cy="59" r="1.2"/><circle cx="153" cy="40" r=".8"/>
+    <circle cx="317" cy="101" r="1.5"/><circle cx="330" cy="89" r=".8"/>
+    <circle cx="359" cy="135" r="1.3"/><circle cx="75" cy="121" r="1.1"/>
+    <animateTransform attributeName="transform" type="translate" values="0 22;-8 0;5 -25" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;0" dur="4s" repeatCount="indefinite"/>
+  </g>
+</svg>

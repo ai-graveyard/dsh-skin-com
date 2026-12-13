@@ -1,5 +1,10 @@
 /* Tabby Desk · 橘猫桌伴 */
 body[data-dsh-skin="tabby-desk"] {
+  --skin-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 12Q8 4 12 12Q13 15 8 14Q3 15 4 12Z M2 6V7 M6 3V4 M10 3V4 M14 6V7' fill='none' stroke='black' stroke-width='2.35' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --companion-ratio: 272 / 241;
+  --companion-light: 34% 32%;
+  --companion-tint: #ffb451;
+  --companion-move: dsh-tilt;
   --skin-bg: #FCF6EC;
   --skin-ink: #2D1C12;
   --skin-accent: #A3470B;
@@ -222,6 +227,7 @@ body[data-dsh-skin="tabby-desk"] ::selection {
 }
 body[data-dsh-skin="tabby-desk"] [class*="_composerHero"] [class*="_headline"]:has(> [class*="_titleGroup"]) {
   --fw-hero-size: clamp(120px, 23vh, 184px);
+  --motion-width: calc(var(--fw-hero-size) * 432 / 184);
   position: relative;
   margin-block-start: calc(var(--fw-hero-size) + 14px);
 }

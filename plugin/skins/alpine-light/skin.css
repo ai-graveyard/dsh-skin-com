@@ -1,5 +1,6 @@
 /* Alpine Light · 雪岭. Light and dark modes scoped to the active skin. */
 body[data-dsh-skin="alpine-light"] {
+  --skin-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 13 7 3l3 5 2-2 3 7H1 M4 8l2 1 2-2 2 1' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --bg: #ffffff;
   --bg-alt: #f5f5f7;
   --fg: #1d1d1f;

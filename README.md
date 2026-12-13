@@ -48,10 +48,10 @@ DeepSeek Harness Desktop 的主题插件。内置 10 套经典风格和 10 套�
 dsh plugin --profile desktop add dsh-skin-com
 ```
 
-离线安装可使用 [GitHub Releases](https://github.com/ai-graveyard/dsh-skin-com/releases) 上的 `dsh-skin-com-0.1.0.tgz`，也可使用按[发布指南](./RELEASING.md)生成的本地安装包。在安装包所在目录运行：
+离线安装可从 [GitHub Releases](https://github.com/ai-graveyard/dsh-skin-com/releases) 下载已发布的安装包，也可按[发布指南](./RELEASING.md)在本地打包。以下以 0.2.0 为例，请在安装包所在目录使用实际文件名运行命令。
 
 ```sh
-dsh plugin --profile desktop add ./dsh-skin-com-0.1.0.tgz
+dsh plugin --profile desktop add ./dsh-skin-com-0.2.0.tgz
 ```
 
 macOS 也可直接使用 `"/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"` 替换 `dsh`。重新打开客户端，在「插件」中启用并打开 **皮肤大全**。点击主题预览卡片即可切换外观，当前主题带有勾选标记。客户端重启后会读取这台设备上的上次选择。

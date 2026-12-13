@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 80" fill="none">
+  <defs>
+    <pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#dac191" opacity=".23"/>
+      <path d="M0 2H6M2 0V6" stroke="#bc965d" stroke-width=".65" opacity=".46"/>
+    </pattern>
+    <g id="sage">
+      <path d="M0 0C-6-6-5-16 0-22C7-16 8-6 0 0Z"/>
+      <path d="M0 0Q2-8 0-18" stroke="#f7eee2" stroke-width=".75" opacity=".85"/>
+    </g>
+    <path id="seed" d="M0 0Q-3-7 4-9Q7-4 0 0Z" fill="#c19761"/>
+  </defs>
+
+  <circle cx="132" cy="37" r="31" fill="url(#weave)"/>
+  <path d="M27 68H226" stroke="#b89b73" stroke-dasharray="4 4" stroke-linecap="round" opacity=".72"/>
+  <path d="M103 68H151" stroke="#78896a" stroke-width="1.7" stroke-linecap="round"/>
+
+  <!-- The shorter shoot bends a little later than the central stem. -->
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="-5 126 68;8 126 68;-5 126 68" dur="8s" begin="-1.2s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/>
+    <path d="M126 68Q125 49 102 40" stroke="#637451" stroke-width="1.4"/>
+    <use href="#sage" transform="translate(103 41) rotate(-67) scale(1.16 1.12)" fill="#879d79"/>
+    <use href="#sage" transform="translate(114 47) rotate(-12) scale(.93 .81)" fill="#758a66"/>
+    <use href="#sage" transform="translate(121 55) rotate(-101) scale(.91 .89)" fill="#a7b794"/>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="-9 127 68;9 127 68;-9 127 68" dur="8s" begin="-.45s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/>
+    <path d="M127 68Q142 47 139 26" stroke="#627753" stroke-width="1.6" stroke-linecap="round"/>
+    <use href="#sage" transform="translate(139 28) rotate(6)" fill="#8ca17a"/>
+    <use href="#sage" transform="translate(139 38) rotate(-37) scale(.86 .96)" fill="#718765"/>
+    <use href="#sage" transform="translate(138 40) rotate(53) scale(1.14 1.13)" fill="#82976e"/>
+    <use href="#sage" transform="translate(134 54) rotate(-21) scale(.8 .85)" fill="#9aab89"/>
+    <use href="#sage" transform="translate(133 56) rotate(79) scale(1.1 1.16)" fill="#667c57"/>
+  </g>
+  <g>
+    <animateTransform attributeName="transform" type="rotate" values="-6 144 68;5 144 68;-6 144 68" dur="8s" repeatCount="indefinite" calcMode="spline" keySplines=".4 0 .6 1;.4 0 .6 1"/>
+    <path d="M144 68Q157 62 169 45M158 58L173 53M163 53L163 42" stroke="#ae8c60"/>
+    <use href="#seed" transform="translate(169 46) rotate(12)"/>
+    <use href="#seed" transform="translate(172 54) rotate(49) scale(.8)"/>
+    <use href="#seed" transform="translate(163 43) rotate(-30) scale(.85)"/>
+  </g>
+  <g stroke="#ad966e" stroke-width="1.15" stroke-linecap="round" stroke-dasharray="3 5 12 8 2 140">
+    <path d="M23 51Q53 52 74 22T98 24">
+      <animate attributeName="stroke-dashoffset" from="34" to="-136" dur="8s" repeatCount="indefinite"/>
+    </path>
+    <path d="M154 13Q184 46 199 23T240 21">
+      <animate attributeName="stroke-dashoffset" from="34" to="-136" begin="-4s" dur="8s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  <g>
+    <animateMotion path="M162 22Q182 40 201 18T230 22" rotate="auto" begin="-4s" dur="8s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;1;.92;0;0" begin="-4s" dur="8s" repeatCount="indefinite"/>
+    <use href="#sage" transform="rotate(78) scale(.48)" fill="#90a582"/>
+  </g>
+</svg>

@@ -1,5 +1,10 @@
 /* Jiangnan Rain · 江南烟雨 */
 body[data-dsh-skin="jiangnan-rain"] {
+  --skin-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 8a7 6 0 0 1 14 0H1Z M8 1V2 M8 8V13Q8 16 5 14' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --companion-ratio: 264 / 272;
+  --companion-light: 53% 53%;
+  --companion-tint: #eab386;
+  --companion-move: dsh-tilt;
   --skin-bg: #EFF6F4;
   --skin-ink: #15292B;
   --skin-accent: #226665;
@@ -222,6 +227,7 @@ body[data-dsh-skin="jiangnan-rain"] ::selection {
 }
 body[data-dsh-skin="jiangnan-rain"] [class*="_composerHero"] [class*="_headline"]:has(> [class*="_titleGroup"]) {
   --fw-hero-size: clamp(120px, 23vh, 184px);
+  --motion-width: calc(var(--fw-hero-size) * 432 / 184);
   position: relative;
   margin-block-start: calc(var(--fw-hero-size) + 14px);
 }

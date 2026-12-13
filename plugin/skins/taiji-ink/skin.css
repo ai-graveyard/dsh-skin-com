@@ -1,5 +1,10 @@
 /* Taiji Ink · 太极水墨 */
 body[data-dsh-skin="taiji-ink"] {
+  --skin-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 1.5a6.5 6.5 0 1 1 0 13a6.5 6.5 0 1 1 0-13 M8 1.5a3.25 3.25 0 1 0 0 6.5a3.25 3.25 0 1 1 0 6.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --companion-ratio: 272 / 254;
+  --companion-light: 52% 60%;
+  --companion-tint: #df7652;
+  --companion-move: dsh-tilt;
   --skin-bg: #F4F0E6;
   --skin-ink: #1C1B18;
   --skin-accent: #B33020;
@@ -222,6 +227,7 @@ body[data-dsh-skin="taiji-ink"] ::selection {
 }
 body[data-dsh-skin="taiji-ink"] [class*="_composerHero"] [class*="_headline"]:has(> [class*="_titleGroup"]) {
   --fw-hero-size: clamp(120px, 23vh, 184px);
+  --motion-width: calc(var(--fw-hero-size) * 432 / 184);
   position: relative;
   margin-block-start: calc(var(--fw-hero-size) + 14px);
 }

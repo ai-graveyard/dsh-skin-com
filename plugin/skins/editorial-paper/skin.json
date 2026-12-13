@@ -44,6 +44,7 @@
   },
   "official": true,
   "featured": false,
+  "motion": true,
   "designPattern": "editorial",
   "dark": {
     "colors": [

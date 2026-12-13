@@ -1,9 +1,10 @@
 "use client";
+import { useEffect, useRef, useState } from "react";
 import { useSitePreferences } from "@/components/site-preferences";
 import type { Skin } from "@/lib/skins";
 import { defaultPreviewPalette } from "@/lib/skin-display";
-import courierArtwork from "@/plugin/skins/whale-courier/courier.webp";
 import courierSidebar from "@/plugin/skins/whale-courier/courier-sidebar.webp";
+import "@/plugin/motion.css";
 type SkinPreviewProps = {
   skin: Skin;
   placement?: "showcase" | "gallery" | "detail";
@@ -14,6 +15,40 @@ const previewSizes = {
   gallery: "(max-width: 560px) calc(100vw - 96px), (max-width: 800px) calc(50vw - 90px), (max-width: 1100px) calc(50vw - 105px), (max-width: 1360px) calc(33.33vw - 109px), 345px",
   detail: "(max-width: 560px) calc(100vw - 52px), (max-width: 1100px) calc(100vw - 98px), (max-width: 1360px) calc(100vw - 130px), 1230px",
 };
+
+function SkinMotion({ skin, placement, captured }: SkinPreviewProps & { captured: boolean }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const lazy = placement === "gallery";
+  const [visible, setVisible] = useState(!lazy);
+  useEffect(() => {
+    if (!lazy || !ref.current || !window.IntersectionObserver) {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [lazy]);
+
+  const directory = `/skin-assets/${skin.slug}`;
+  // Keep the original capture beneath the effects unless the figure itself moves.
+  const redraw = skin.artwork && (!captured || skin.slug === "whale-courier" || skin.slug === "dunhuang-melody");
+  return (
+    <span
+      ref={ref}
+      className="skin-motion"
+      data-scene={skin.slug}
+      data-kind={skin.artwork ? "illustration" : "ornament"}
+      data-redraw={redraw || undefined}
+      data-offscreen={!visible || undefined}
+      aria-hidden="true"
+      style={{
+        "--skin-motion": `url("${directory}/motion.svg")`,
+        "--skin-artwork": redraw ? `url("${directory}/${skin.artwork}")` : undefined,
+      } as React.CSSProperties}
+    />
+  );
+}
 
 export function SkinPreview({ skin, placement = "detail" }: SkinPreviewProps) {
   const { t, locale, skinName } = useSitePreferences();
@@ -36,6 +71,7 @@ export function SkinPreview({ skin, placement = "detail" }: SkinPreviewProps) {
           decoding={compact ? "async" : undefined}
           fetchPriority={placement === "showcase" ? "high" : compact ? "low" : undefined}
         />
+        {skin.motion && <SkinMotion skin={skin} placement={placement} captured />}
       </div>
     );
   }
@@ -95,9 +131,9 @@ export function SkinPreview({ skin, placement = "detail" }: SkinPreviewProps) {
               <i /> DEEPSEEK
             </div>
           </div>
-          {skin.slug === "whale-courier" ? (
-            <div className="preview-content preview-courier">
-              <img src={courierArtwork.src} alt="" />
+          {skin.motion ? (
+            <div className="preview-content preview-welcome">
+              <SkinMotion skin={skin} placement={placement} captured={false} />
               <h3>{t("探索未至之境")}</h3>
             </div>
           ) : (

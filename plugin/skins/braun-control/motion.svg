@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 80" fill="none">
+  <defs>
+    <path id="major" d="M0-57V-47" stroke-width="2.2"/>
+    <path id="minor" d="M0-57V-52" stroke-width="1.2"/>
+    <g id="division">
+      <use href="#major"/>
+      <use href="#minor" transform="rotate(4)"/>
+      <use href="#minor" transform="rotate(8)"/>
+      <use href="#minor" transform="rotate(12)"/>
+    </g>
+    <g id="vents" stroke="#80807d" stroke-linecap="round" stroke-width="2.1" stroke-dasharray=".1 5.9">
+      <path d="M30 43h26M30 49h26M30 55h26"/>
+    </g>
+  </defs>
+  <use href="#vents"/>
+  <use href="#vents" x="172"/>
+  <g transform="translate(128 65)">
+    <g stroke="#676865">
+      <use href="#division" transform="rotate(-64)"/>
+      <use href="#division" transform="rotate(-48)"/>
+      <use href="#division" transform="rotate(-32)"/>
+      <use href="#division" transform="rotate(-16)"/>
+      <use href="#division"/>
+      <use href="#division" transform="rotate(16)"/>
+    </g>
+    <g stroke="#ea5e1b">
+      <use href="#division" transform="rotate(32)"/>
+      <use href="#division" transform="rotate(48)"/>
+      <use href="#major" transform="rotate(64)"/>
+    </g>
+    <path d="M-38.65-18.85A43 43 0 0 1 38.65-18.85" stroke="#8b8b88" opacity=".55"/>
+    <path d="M-57 0H-15M15 0H57" stroke="#888984"/>
+    <!-- The pointer settles briefly after each excursion. -->
+    <path d="M-1.75 0L-.75-57H.75L1.75 0Z" fill="#ef5b10">
+      <animateTransform attributeName="transform" type="rotate" dur="8s" repeatCount="indefinite"
+        values="-32;13;8;39;32;-16;-10;19;14;-36;-32"
+        keyTimes="0;.14;.19;.33;.38;.56;.61;.73;.78;.95;1"
+        calcMode="spline" keySplines=".33 0 .31 1;.4 0 .4 1;.33 0 .31 1;.4 0 .4 1;.33 0 .31 1;.4 0 .4 1;.33 0 .31 1;.4 0 .4 1;.33 0 .31 1;.4 0 .4 1"/>
+    </path>
+    <circle r="7.5" fill="#272827" stroke="#aaa9a4" stroke-width="1.25"/>
+    <circle r="3" fill="#f4611a"/>
+  </g>
+</svg>

@@ -1,5 +1,29 @@
 # Desktop verification
 
+## dsh-skin-com 0.2.0
+
+On 2026-12-13 (Asia/Shanghai), the bundled CLI installed the 0.2.0 package offline in an isolated macOS profile on DeepSeek Harness Desktop **0.2.2-rc.5**. The installed runtime and package metadata matched the source.
+
+- Selected all 20 themes in the native picker and restored the original appearance. Checked new-session artwork, animation layers and layout in light and dark modes at all three motion levels (120 combinations).
+- Verified keyboard selection, a 530 px window, draft preservation, hover and focus reactions, and emulated reduced motion. The theme and motion level persisted across restarts.
+- One rapid disable/enable check timed out waiting for the theme to return. After waiting for the switch to settle, two complete disable/enable cycles removed and restored exactly one style layer and retained the motion setting.
+- Sent messages with the button and Enter through the desktop composer to a loopback test server with simulated streaming responses. Verified the send ripple, switching themes and motion levels mid-reply, and removal of the running indicator on completion. No external model was used.
+- Local browser checks covered all 20 reply marks, the Chinese detail animations, English mobile gallery, and standalone previews. Windows and Linux desktop clients were not tested.
+
+### Earlier animation preview
+
+On 2026-12-13 (Asia/Shanghai), the animation build was installed offline in isolated macOS profiles on DeepSeek Harness Desktop **0.2.2-rc.5**. The local test archive still carried version 0.1.0 before the version bump. Its installed runtime matched the working tree.
+
+All 20 themes were recorded on the native new-session screen at 1280 × 800. Each eight-second recording showed motion above the title. Separate browser checks covered reduced motion, narrow previews, and the English gallery.
+
+### Linux Web UI
+
+On 2026-12-13, the official Harness Web UI **0.2.2-rc.5** ran on Ubuntu 22.04.5 x86_64 with Node 24.16.0 and Chrome 158.0.8127.107. This check covers the `web` profile only.
+
+- The initial archive loaded the companion image, but an opaque inner sidebar covered it. After making that background transparent, all 10 illustrated themes showed visible artwork across light and dark modes and all three motion settings (60 screenshot checks).
+- Checked all 20 themes in both appearances and all three motion settings, the 530 px picker, keyboard focus, hover feedback, draft preservation, reduced motion, and reload persistence.
+- The browser sent messages by click and Enter to a loopback model fixture. Verified send ripples, theme changes during streaming, and removal of the running indicator on completion. No external model was used.
+
 ## dsh-skin-com 0.1.0
 
 On 2026-12-03 (Asia/Shanghai), the `dsh-skin-com-0.1.0.tgz` archive built from commit `665aba12e924ef2a741e4384383ceef774fb2793` passed installation and theme lifecycle checks in an isolated macOS profile on DeepSeek Harness Desktop **0.2.2-rc.5**, build `3f85d888b1297107937d9bd5b853f7e733e179a4`.

@@ -44,6 +44,7 @@
   },
   "official": true,
   "featured": true,
+  "motion": true,
   "designPattern": "braun",
   "dark": {
     "colors": [

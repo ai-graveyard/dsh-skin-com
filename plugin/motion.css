@@ -1,0 +1,52 @@
+/* Shared by the desktop welcome screen, the offline samples and the website.
+   Illustration scenes align with the bottom-centred 184px square in a 432 × 224 viewBox.
+   Classic designs use a smaller 256 × 80 ornament, anchored above the title. */
+@media (prefers-reduced-motion: no-preference) {
+  body[data-dsh-skin] [class*="_composerHero"] [class*="_headline"]:has(> [class*="_titleGroup"]),
+  .skin-preview-frame .skin-motion {
+    position: relative;
+    isolation: isolate;
+
+    &::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      left: 50%;
+      bottom: var(--motion-bottom, calc(100% + 12px));
+      transform: translateX(-50%);
+      width: var(--motion-width, min(32vh, 256px));
+      aspect-ratio: 432 / 224;
+      background: var(--skin-motion, none) center bottom / contain no-repeat;
+    }
+  }
+
+  body[data-dsh-skin="dunhuang-melody"] [class*="_composerHero"] [class*="_headline"]:has(> [class*="_titleGroup"]),
+  .skin-motion[data-scene="dunhuang-melody"] {
+    &::before {
+      transform-origin: 48% 42%;
+      animation: dsh-dunhuang-lift 8s ease-in-out -1.5s infinite,
+                 dsh-dunhuang-sway 8s ease-in-out infinite;
+    }
+    &::after { z-index: -1; }
+  }
+
+  body[data-dsh-skin="whale-courier"] [class*="_composerHero"] [class*="_headline"]:has(> [class*="_titleGroup"])::before,
+  .skin-motion[data-scene="whale-courier"]::before {
+    animation: dsh-courier-swell 8s ease-in-out infinite;
+  }
+}
+
+@keyframes dsh-dunhuang-lift {
+  0%, 100% { translate: 0 1.5%; }
+  50% { translate: 0 -5%; }
+}
+@keyframes dsh-dunhuang-sway {
+  0%, 100% { transform: translateX(-1.5%) rotate(-1.5deg); }
+  50% { transform: translateX(2%) rotate(1.8deg); }
+}
+@keyframes dsh-courier-swell {
+  0%, 100% { transform: translate(-1%, 1%) rotate(-1deg); }
+  25% { transform: translate(0, -3%) rotate(1deg); }
+  50% { transform: translate(1.5%, 1%) rotate(1.5deg); }
+  75% { transform: translate(0, -2%) rotate(-1deg); }
+}

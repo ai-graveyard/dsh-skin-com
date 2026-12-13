@@ -1,5 +1,10 @@
 /* Sunset Boulevard · 落日大道 */
 body[data-dsh-skin="sunset-boulevard"] {
+  --skin-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 10H15 M3 10a5 5 0 0 1 10 0 M4 13H12 M8 1V2 M2 3L3 4 M14 3L13 4' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --companion-ratio: 272 / 257;
+  --companion-light: 62% 27%;
+  --companion-tint: #ffc066;
+  --companion-move: dsh-glow;
   --skin-bg: #FFF4EE;
   --skin-ink: #2B142C;
   --skin-accent: #B82262;
@@ -222,6 +227,7 @@ body[data-dsh-skin="sunset-boulevard"] ::selection {
 }
 body[data-dsh-skin="sunset-boulevard"] [class*="_composerHero"] [class*="_headline"]:has(> [class*="_titleGroup"]) {
   --fw-hero-size: clamp(120px, 23vh, 184px);
+  --motion-width: calc(var(--fw-hero-size) * 432 / 184);
   position: relative;
   margin-block-start: calc(var(--fw-hero-size) + 14px);
 }

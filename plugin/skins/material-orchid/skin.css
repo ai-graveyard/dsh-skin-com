@@ -1,5 +1,6 @@
 /* Material Orchid · 兰序. Light and dark modes scoped to the active skin. */
 body[data-dsh-skin="material-orchid"] {
+  --skin-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 13Q1 12 1 5Q8 5 8 13Q15 12 15 5Q8 5 8 13 M5 5Q6 3 8 1Q10 3 11 5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --primary: #6750A4;
   --on-primary: #FFFFFF;
   --primary-container: #EADDFF;
