@@ -1,6 +1,6 @@
-# 皮肤大全 · Skin Collection
+# DSH Skin — DeepSeek Harness Desktop 主题
 
-[English](./README.en.md) | 简体中文
+[English](./README.en.md) | 简体中文 | [安装](#安装)
 
 DeepSeek Harness Desktop 的主题插件。内置 10 套经典风格和 10 套特色形象，均随 Harness 外观自动切换明暗。[dshskin.com](https://dshskin.com) 展示皮肤预览，另有独立的[安装指南](https://dshskin.com/install)。
 
@@ -10,33 +10,153 @@ DeepSeek Harness Desktop 的主题插件。内置 10 套经典风格和 10 套�
 
 ### 经典风格
 
-| 皮肤 | 中文名 | 设计模式 |
-| --- | --- | --- |
-| [Braun Control](./plugin/skins/braun-control) | 工业控制 | braun |
-| [Night Signal](./plugin/skins/night-signal) | 夜航信号 | terminal |
-| [Alpine Light](./plugin/skins/alpine-light) | 雪岭 | apple |
-| [Material Orchid](./plugin/skins/material-orchid) | 兰序 | material |
-| [Swiss Grid](./plugin/skins/swiss-grid) | 瑞士网格 | swiss |
-| [Nordic Linen](./plugin/skins/nordic-linen) | 北欧亚麻 | scandinavian |
-| [Washi Ink](./plugin/skins/washi-ink) | 和纸墨 | japanese |
-| [Editorial Paper](./plugin/skins/editorial-paper) | 纸上编辑 | editorial |
-| [Frosted Tide](./plugin/skins/frosted-tide) | 雾潮 | glassmorphism |
-| [Liquid Glass](./plugin/skins/liquid-glass) | 液态玻璃 | liquid glass |
+<table width="100%">
+  <thead>
+    <tr>
+      <th scope="col" width="23%" align="left">皮肤</th>
+      <th scope="col" width="15%" align="left" nowrap>中文名</th>
+      <th scope="col" width="21%" align="left" nowrap>设计风格</th>
+      <th scope="col" width="500" align="center" nowrap>动效预览</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="./plugin/skins/braun-control">Braun Control</a></td>
+      <td>工业控制</td>
+      <td>工业功能主义</td>
+      <td align="center"><a href="https://dshskin.com/skins/braun-control"><img src="./docs/previews/thumbs/braun-control.gif" width="280" alt="橙色指针在表盘上摆动"></a></td>
+    </tr>
+    <tr>
+      <td><a href="./plugin/skins/night-signal">Night Signal</a></td>
+      <td>夜航信号</td>
+      <td>终端风格</td>
+      <td align="center"><a href="https://dshskin.com/skins/night-signal"><img src="./docs/previews/thumbs/night-signal.gif" width="280" alt="雷达扫过绿色光点"></a></td>
+    </tr>
+    <tr>
+      <td><a href="./plugin/skins/alpine-light">Alpine Light</a></td>
+      <td>雪岭</td>
+      <td>苹果式极简</td>
+      <td align="center"><a href="https://dshskin.com/skins/alpine-light"><img src="./docs/previews/thumbs/alpine-light.gif" width="280" alt="太阳从雪峰后升起"></a></td>
+    </tr>
+    <tr>
+      <td><a href="./plugin/skins/material-orchid">Material Orchid</a></td>
+      <td>兰序</td>
+      <td>质感设计</td>
+      <td align="center"><a href="https://dshskin.com/skins/material-orchid"><img src="./docs/previews/thumbs/material-orchid.gif" width="280" alt="紫色兰花舒展花瓣"></a></td>
+    </tr>
+    <tr>
+      <td><a href="./plugin/skins/swiss-grid">Swiss Grid</a></td>
+      <td>瑞士网格</td>
+      <td>瑞士式排版</td>
+      <td align="center"><a href="https://dshskin.com/skins/swiss-grid"><img src="./docs/previews/thumbs/swiss-grid.gif" width="280" alt="红色圆点在网格间滑动"></a></td>
+    </tr>
+    <tr>
+      <td><a href="./plugin/skins/nordic-linen">Nordic Linen</a></td>
+      <td>北欧亚麻</td>
+      <td>北欧设计</td>
+      <td align="center"><a href="https://dshskin.com/skins/nordic-linen"><img src="./docs/previews/thumbs/nordic-linen.gif" width="280" alt="枝叶随风轻摆"></a></td>
+    </tr>
+    <tr>
+      <td><a href="./plugin/skins/washi-ink">Washi Ink</a></td>
+      <td>和纸墨</td>
+      <td>日式极简</td>
+      <td align="center"><a href="https://dshskin.com/skins/washi-ink"><img src="./docs/previews/thumbs/washi-ink.gif" width="280" alt="墨迹绕成圆环，花瓣飘落"></a></td>
+    </tr>
+    <tr>
+      <td><a href="./plugin/skins/editorial-paper">Editorial Paper</a></td>
+      <td>纸上编辑</td>
+      <td>报刊排版</td>
+      <td align="center"><a href="https://dshskin.com/skins/editorial-paper"><img src="./docs/previews/thumbs/editorial-paper.gif" width="280" alt="钢笔在报纸上画线"></a></td>
+    </tr>
+    <tr>
+      <td><a href="./plugin/skins/frosted-tide">Frosted Tide</a></td>
+      <td>雾潮</td>
+      <td>磨砂玻璃</td>
+      <td align="center"><a href="https://dshskin.com/skins/frosted-tide"><img src="./docs/previews/thumbs/frosted-tide.gif" width="280" alt="月光下波纹起伏"></a></td>
+    </tr>
+    <tr>
+      <td><a href="./plugin/skins/liquid-glass">Liquid Glass</a></td>
+      <td>液态玻璃</td>
+      <td>通透玻璃质感</td>
+      <td align="center"><a href="https://dshskin.com/skins/liquid-glass"><img src="./docs/previews/thumbs/liquid-glass.gif" width="280" alt="玻璃气泡轻轻浮动"></a></td>
+    </tr>
+  </tbody>
+</table>
 
 ### 特色形象
 
-| 皮肤 | 中文名 |
-| --- | --- |
-| [Whale Courier](./plugin/skins/whale-courier) | 鲸鱼娘 |
-| [Sunset Boulevard](./plugin/skins/sunset-boulevard) | 落日大道 |
-| [Night Circuit](./plugin/skins/night-circuit) | 夜城骇客 |
-| [Taiji Ink](./plugin/skins/taiji-ink) | 太极水墨 |
-| [Starlight Conductor](./plugin/skins/starlight-conductor) | 星穹列车长 |
-| [Midnight Roaster](./plugin/skins/midnight-roaster) | 深夜烘焙师 |
-| [Tabby Desk](./plugin/skins/tabby-desk) | 橘猫桌伴 |
-| [Capy Onsen](./plugin/skins/capy-onsen) | 卡皮巴拉温泉 |
-| [Dunhuang Melody](./plugin/skins/dunhuang-melody) | 敦煌飞天 |
-| [Jiangnan Rain](./plugin/skins/jiangnan-rain) | 江南烟雨 |
+<table width="100%">
+  <thead>
+    <tr>
+      <th scope="col" width="23%" align="left">皮肤</th>
+      <th scope="col" width="15%" align="left" nowrap>中文名</th>
+      <th scope="col" width="21%" align="left" nowrap>设计风格</th>
+      <th scope="col" width="500" align="center" nowrap>动效预览</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="./plugin/skins/whale-courier">Whale Courier</a></td>
+      <td>鲸鱼娘</td>
+      <td>海洋插画</td>
+      <td align="center"><a href="https://dshskin.com/skins/whale-courier"><img src="./docs/previews/thumbs/whale-courier.gif" width="280" alt="鲸鱼娘随浪起伏"></a></td>
+    </tr>
+    <tr>
+      <td><a href="./plugin/skins/sunset-boulevard">Sunset Boulevard</a></td>
+      <td>落日大道</td>
+      <td>复古海岸插画</td>
+      <td align="center"><a href="https://dshskin.com/skins/sunset-boulevard"><img src="./docs/previews/thumbs/sunset-boulevard.gif" width="280" alt="海鸥飞过落日和跑车"></a></td>
+    </tr>
+    <tr>
+      <td><a href="./plugin/skins/night-circuit">Night Circuit</a></td>
+      <td>夜城骇客</td>
+      <td>赛博朋克插画</td>
+      <td align="center"><a href="https://dshskin.com/skins/night-circuit"><img src="./docs/previews/thumbs/night-circuit.gif" width="280" alt="光点沿电路穿行"></a></td>
+    </tr>
+    <tr>
+      <td><a href="./plugin/skins/taiji-ink">Taiji Ink</a></td>
+      <td>太极水墨</td>
+      <td>太极水墨插画</td>
+      <td align="center"><a href="https://dshskin.com/skins/taiji-ink"><img src="./docs/previews/thumbs/taiji-ink.gif" width="280" alt="两道墨痕绕剑客旋转"></a></td>
+    </tr>
+    <tr>
+      <td><a href="./plugin/skins/starlight-conductor">Starlight Conductor</a></td>
+      <td>星穹列车长</td>
+      <td>星际列车插画</td>
+      <td align="center"><a href="https://dshskin.com/skins/starlight-conductor"><img src="./docs/previews/thumbs/starlight-conductor.gif" width="280" alt="流星划过列车长上方"></a></td>
+    </tr>
+    <tr>
+      <td><a href="./plugin/skins/midnight-roaster">Midnight Roaster</a></td>
+      <td>深夜烘焙师</td>
+      <td>爵士咖啡馆插画</td>
+      <td align="center"><a href="https://dshskin.com/skins/midnight-roaster"><img src="./docs/previews/thumbs/midnight-roaster.gif" width="280" alt="音符随咖啡壶的蒸汽升起"></a></td>
+    </tr>
+    <tr>
+      <td><a href="./plugin/skins/tabby-desk">Tabby Desk</a></td>
+      <td>橘猫桌伴</td>
+      <td>温馨宠物插画</td>
+      <td align="center"><a href="https://dshskin.com/skins/tabby-desk"><img src="./docs/previews/thumbs/tabby-desk.gif" width="280" alt="蝴蝶绕着橘猫的爪子飞舞"></a></td>
+    </tr>
+    <tr>
+      <td><a href="./plugin/skins/capy-onsen">Capy Onsen</a></td>
+      <td>卡皮巴拉温泉</td>
+      <td>治愈系温泉插画</td>
+      <td align="center"><a href="https://dshskin.com/skins/capy-onsen"><img src="./docs/previews/thumbs/capy-onsen.gif" width="280" alt="水豚身旁升起温泉蒸汽"></a></td>
+    </tr>
+    <tr>
+      <td><a href="./plugin/skins/dunhuang-melody">Dunhuang Melody</a></td>
+      <td>敦煌飞天</td>
+      <td>敦煌壁画</td>
+      <td align="center"><a href="https://dshskin.com/skins/dunhuang-melody"><img src="./docs/previews/thumbs/dunhuang-melody.gif" width="280" alt="飘带和花瓣随飞天起舞"></a></td>
+    </tr>
+    <tr>
+      <td><a href="./plugin/skins/jiangnan-rain">Jiangnan Rain</a></td>
+      <td>江南烟雨</td>
+      <td>青瓷色雨景插画</td>
+      <td align="center"><a href="https://dshskin.com/skins/jiangnan-rain"><img src="./docs/previews/thumbs/jiangnan-rain.gif" width="280" alt="细雨落在油纸伞旁"></a></td>
+    </tr>
+  </tbody>
+</table>
 
 在「设置 → 通用设置 → 外观」可选择浅色、深色或跟随系统。各版本的桌面验收记录见 [DESKTOP-QA.md](./DESKTOP-QA.md)。
 
@@ -86,24 +206,7 @@ pnpm run release:assets
 
 `release:assets` 在 `dist/releases/` 生成一个 `dsh-skin-com-<version>.tgz`，附校验和和发布清单。清单只包含本次生成的安装包，目录中的历史 tarball 可供旧版安装继续使用。发布步骤见 [RELEASING.md](./RELEASING.md)。
 
-静态文件输出到 `out/`，可直接部署到任意静态托管平台。`plugin/client.js` 是提交到仓库的生成文件。CI 会在 Node.js 22.19 与 24 上检查站点构建、生成结果、插件生命周期和发布包清单。
-
-插件和网站构建时会扫描 `plugin/skins/*/skin.json`。CI 保存安装包和校验文件，并预检 Cloudflare 配置。每小时检查正式站的中英文首页、安装页、详情页、`robots.txt` 和 sitemap。
-
-## 网站发布
-
-Cloudflare Workers 从 `out/` 提供正式站。推送到 `main` 后，GitHub Actions 等两个 Node.js 校验任务通过，再发布本次构建并检查正式域名。发布任务使用仓库变量 `CLOUDFLARE_ACCOUNT_ID` 和仓库 Secret `CLOUDFLARE_API_TOKEN`。Token 只需要两个 DSH Skin Worker 的编辑权限。域名配置在 Cloudflare 侧单独管理。
-
-需要手动发布时，使用已授权的 Wrangler 会话：
-
-```sh
-pnpm run build
-pnpm dlx wrangler@4.156.0 deploy --autoconfig=false
-```
-
-HTTP 和 `www` 的跳转由 [独立 Worker](./deploy/cloudflare/redirect.wrangler.jsonc) 提供。手动发布跳转 Worker 时，用 Wrangler 的 `--config` 指定该配置文件。Cloudflare 路由使用代理 DNS 记录。
-
-站点通过 `robots.txt` 公布 `/sitemap.xml`。IndexNow 验证值保存在主 Worker 的 `INDEXNOW_KEY` Secret 中，验证文件从根路径提供。
+插件和网站构建时会扫描 `plugin/skins/*/skin.json`。网站静态文件输出到 `out/`。生成的 `plugin/client.js` 需要随源代码一同提交。
 
 ## 仓库结构
 
@@ -117,14 +220,7 @@ plugin/
   client.js             生成的客户端 bundle
   skins/                主题及预览
 scripts/                元数据、配色、安装和打包校验
-deploy/
-  cloudflare/      正式网站的 IndexNow 与域名跳转
-  nginx.conf       容器内静态路由、缓存与 404 配置
-wrangler.jsonc     Cloudflare 静态托管与正式路由
-Dockerfile         Node 构建 + Nginx 运行的两阶段镜像
-docker-compose.yml 容器与默认 8092 端口映射
-Makefile           本地容器操作与服务器部署入口
-.github/           CI、Issue 与 Pull Request 模板
+.github/                Issue 与 Pull Request 模板
 ```
 
 ## 参与项目
